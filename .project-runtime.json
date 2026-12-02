@@ -1,0 +1,83 @@
+{
+  "language": "Python + HTML + CSS + JavaScript",
+  "project_shape": "fullstack",
+  "requirements": [
+    "Python 3.11+",
+    "支持 ES 模块的浏览器"
+  ],
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q snoopgauge",
+  "run_command": "python3 -m snoopgauge --port 8846",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "normalize",
+      "command": "python3 -m snoopgauge --check=normalize"
+    },
+    {
+      "workflow_id": "ordering",
+      "command": "python3 -m snoopgauge --check=ordering"
+    },
+    {
+      "workflow_id": "withdraw",
+      "command": "python3 -m snoopgauge --check=withdraw"
+    },
+    {
+      "workflow_id": "deadline",
+      "command": "python3 -m snoopgauge --check=deadline"
+    },
+    {
+      "workflow_id": "routers",
+      "command": "python3 -m snoopgauge --check=routers"
+    },
+    {
+      "workflow_id": "links",
+      "command": "python3 -m snoopgauge --check=links"
+    },
+    {
+      "workflow_id": "vlan",
+      "command": "python3 -m snoopgauge --check=vlan"
+    },
+    {
+      "workflow_id": "forwarding",
+      "command": "python3 -m snoopgauge --check=forwarding"
+    },
+    {
+      "workflow_id": "ingress",
+      "command": "python3 -m snoopgauge --check=ingress"
+    },
+    {
+      "workflow_id": "observation",
+      "command": "python3 -m snoopgauge --check=observation"
+    },
+    {
+      "workflow_id": "totals",
+      "command": "python3 -m snoopgauge --check=totals"
+    },
+    {
+      "workflow_id": "comparison",
+      "command": "python3 -m snoopgauge --check=comparison"
+    },
+    {
+      "workflow_id": "closing",
+      "command": "python3 -m snoopgauge --check=closing"
+    },
+    {
+      "workflow_id": "receipt",
+      "command": "python3 -m snoopgauge --check=receipt"
+    },
+    {
+      "workflow_id": "incident",
+      "command": "python3 -m snoopgauge --check=incident"
+    },
+    {
+      "workflow_id": "web",
+      "command": "python3 -m snoopgauge --check=web"
+    }
+  ]
+}

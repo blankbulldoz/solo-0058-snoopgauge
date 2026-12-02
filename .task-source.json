@@ -1,0 +1,2878 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "网络相关",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "质量保障",
+    "技术讨论",
+    "问题排查与诊断"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "已经提供逐包、镜像和策略差异事实，可接出独立的多源、跨交换机、地址兼容与监测计划能力。",
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "边界和镜像异常均可从合成录制及当前书面语义解释，尚无经核实的独立困难级缺陷。",
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/checks.py"
+      ]
+    },
+    "代码重构": {
+      "status": "unsupported",
+      "reason": "链路、监听、动态路由及裁决已分别持有状态。本次未找到保持行为且与期限设计题独立的困难级结构改造。",
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/forwarding.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "离开、逐端口镜像和双策略对照已运行，可做保持输入兼容的行为迭代。",
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/workbench.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "运行时仅依赖标准库，凭据只有一个已交付版本，未发现真实旧格式迁移或兼容承诺。",
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/server.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "样例包含可独立推导的同刻、老化、链路清表和双 VLAN 组合，可建设有实质判定依据的验证。",
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/checks.py"
+      ]
+    },
+    "项目维护": {
+      "status": "unsupported",
+      "reason": "设置、接口和回放语义已经记录。未发现区别于技术讨论及镜像诊断的困难级维护交付。",
+      "source_anchors": [
+        "README.md",
+        "PROJECT_SPEC.md"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "真实运行逐事件扫描监听和路由期限，有可比较的索引演进、顺序和内存取舍。",
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/snapshot.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "恢复样例含链路清除、路由器到期、双策略对照和镜像空窗，可复盘首个证实和不可证实的变化。",
+      "source_anchors": [
+        "examples/incident.json",
+        "snoopgauge/coverage.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/verdict.py"
+      ]
+    },
+    "部署运维": {
+      "status": "unsupported",
+      "reason": "服务为单实例回环入口且无运行期持久化，没有经过核实的部署拓扑和生产恢复约束。",
+      "source_anchors": [
+        "snoopgauge/server.py",
+        "snoopgauge/__main__.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "输入和输出均已有回放接口，样例没有仓库外独立资源链，普通转换与既有功能或诊断重复。",
+      "source_anchors": [
+        "snoopgauge/samples.py",
+        "snoopgauge/receipt.py",
+        "snoopgauge/workbench.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "质量保障": 15,
+      "技术讨论": 15,
+      "问题排查与诊断": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "recording",
+      "label": "录制",
+      "invariants": [
+        "时间包络和事件身份有界"
+      ],
+      "relations": [
+        "recording.references.event"
+      ]
+    },
+    {
+      "id": "event",
+      "label": "控制或数据事件",
+      "invariants": [
+        "(tick,seq) 全局唯一"
+      ],
+      "relations": [
+        "event.references.recording"
+      ]
+    },
+    {
+      "id": "lane",
+      "label": "VLAN",
+      "invariants": [
+        "成员端口在录制期间固定"
+      ],
+      "relations": [
+        "lane.references.link"
+      ]
+    },
+    {
+      "id": "link",
+      "label": "交换端口",
+      "invariants": [
+        "真实翻转推进代次"
+      ],
+      "relations": [
+        "link.references.lane"
+      ]
+    },
+    {
+      "id": "listener",
+      "label": "监听表项",
+      "invariants": [
+        "已断开的端口没有动态监听"
+      ],
+      "relations": [
+        "listener.references.lane"
+      ]
+    },
+    {
+      "id": "router",
+      "label": "路由器端口",
+      "invariants": [
+        "静态资格和动态来源独立"
+      ],
+      "relations": [
+        "router.references.lane"
+      ]
+    },
+    {
+      "id": "packet",
+      "label": "组播数据报",
+      "invariants": [
+        "单份数据报每个端口最多一份"
+      ],
+      "relations": [
+        "packet.references.event"
+      ]
+    },
+    {
+      "id": "tap",
+      "label": "镜像窗口",
+      "invariants": [
+        "覆盖是同 VLAN 的半开区间"
+      ],
+      "relations": [
+        "tap.references.lane"
+      ]
+    },
+    {
+      "id": "sighting",
+      "label": "镜像目击",
+      "invariants": [
+        "必须关联录制中有覆盖的报文和端口"
+      ],
+      "relations": [
+        "sighting.references.packet"
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "策略",
+      "invariants": [
+        "两侧独立冷启动"
+      ],
+      "relations": [
+        "policy.references.recording"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "回放凭据",
+      "invariants": [
+        "必须用同版本独立复算一致"
+      ],
+      "relations": [
+        "receipt.references.recording"
+      ]
+    },
+    {
+      "id": "workbench",
+      "label": "工作记录",
+      "invariants": [
+        "规范化不混杂两份录制"
+      ],
+      "relations": [
+        "workbench.references.recording"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "link",
+      "states": [
+        "up",
+        "down"
+      ],
+      "transitions": [
+        "up->down",
+        "down->up"
+      ],
+      "invariants": [
+        "仅翻转推进代次"
+      ]
+    },
+    {
+      "subject": "listener",
+      "states": [
+        "absent",
+        "listening",
+        "waiting"
+      ],
+      "transitions": [
+        "absent->listening",
+        "listening->waiting",
+        "waiting->listening",
+        "waiting->absent",
+        "listening->absent"
+      ],
+      "invariants": [
+        "失效前仍参与出口裁决"
+      ]
+    },
+    {
+      "subject": "router",
+      "states": [
+        "absent",
+        "detected"
+      ],
+      "transitions": [
+        "absent->detected",
+        "detected->detected",
+        "detected->absent"
+      ],
+      "invariants": [
+        "路由器动态发现老化与静态资格独立"
+      ]
+    },
+    {
+      "subject": "packet",
+      "states": [
+        "recorded",
+        "refused-ingress",
+        "classified"
+      ],
+      "transitions": [
+        "recorded->refused-ingress",
+        "recorded->classified"
+      ],
+      "invariants": [
+        "入口链路先于每个端口裁决"
+      ]
+    },
+    {
+      "subject": "receipt",
+      "states": [
+        "submitted",
+        "verified",
+        "rejected"
+      ],
+      "transitions": [
+        "submitted->verified",
+        "submitted->rejected"
+      ],
+      "invariants": [
+        "摘要与当前规则重新推演一致才能验证"
+      ]
+    },
+    {
+      "subject": "sighting",
+      "states": [
+        "unexamined",
+        "covered",
+        "outside"
+      ],
+      "transitions": [
+        "unexamined->covered",
+        "unexamined->outside"
+      ],
+      "invariants": [
+        "只有有覆盖的记录可归入未知以外的证据"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "事件时序与引用",
+      "occupied_by": [
+        "normalize",
+        "ordering"
+      ],
+      "available": true
+    },
+    {
+      "family": "监听与链路收敛",
+      "occupied_by": [
+        "withdraw",
+        "deadline",
+        "links"
+      ],
+      "available": true
+    },
+    {
+      "family": "VLAN 裁决与路由器资格",
+      "occupied_by": [
+        "vlan",
+        "routers",
+        "forwarding",
+        "ingress"
+      ],
+      "available": true
+    },
+    {
+      "family": "镜像覆盖与逐端口证据",
+      "occupied_by": [
+        "observation",
+        "incident"
+      ],
+      "available": true
+    },
+    {
+      "family": "策略与计量",
+      "occupied_by": [
+        "totals",
+        "comparison"
+      ],
+      "available": true
+    },
+    {
+      "family": "截面与复算",
+      "occupied_by": [
+        "closing",
+        "receipt"
+      ],
+      "available": true
+    },
+    {
+      "family": "工作台证据查阅",
+      "occupied_by": [
+        "web"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "normalize",
+      "anchor": "snoopgauge/recording.py",
+      "entry": "parse_recording",
+      "distinct_outcome": "带来源批次的多段录制对齐",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "ordering",
+      "anchor": "snoopgauge/replay.py",
+      "entry": "apply",
+      "distinct_outcome": "带上下界而非固定序号的不完整录制重建",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "withdraw",
+      "anchor": "snoopgauge/members.py",
+      "entry": "apply",
+      "distinct_outcome": "对共享端口附上逐主机来源和按源订阅",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "deadline",
+      "anchor": "snoopgauge/members.py",
+      "entry": "expire",
+      "distinct_outcome": "跨窗口保存可复用的期限活跃区间",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "routers",
+      "anchor": "snoopgauge/routers.py",
+      "entry": "for_port",
+      "distinct_outcome": "供核对静态和动态资格冲突的端口资格核对",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "links",
+      "anchor": "snoopgauge/links.py",
+      "entry": "flush",
+      "distinct_outcome": "对照镜像证明跨交换机的不同故障历史",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "vlan",
+      "anchor": "snoopgauge/topology.py",
+      "entry": "decide",
+      "distinct_outcome": "跨设备映射 VLAN 标签并保留单段范围",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "forwarding",
+      "anchor": "snoopgauge/addresses.py",
+      "entry": "is_link_local",
+      "distinct_outcome": "检查按组播 MAC 建表设备的地址折叠影响",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "ingress",
+      "anchor": "snoopgauge/forwarding.py",
+      "entry": "decide",
+      "distinct_outcome": "验证互联链路入口与对端镜像是否构成同份报文",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "observation",
+      "anchor": "snoopgauge/coverage.py",
+      "entry": "grade",
+      "distinct_outcome": "在有限镜像资源内生成区分策略的复核计划",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "totals",
+      "anchor": "snoopgauge/metrics.py",
+      "entry": "tally",
+      "distinct_outcome": "为镜像规划估算跨端口字节预算和重复覆盖",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "comparison",
+      "anchor": "snoopgauge/delta.py",
+      "entry": "policy_delta",
+      "distinct_outcome": "输出有限监测点可以区分的策略子集",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "closing",
+      "anchor": "snoopgauge/snapshot.py",
+      "entry": "closing_state",
+      "distinct_outcome": "任意截面恢复独立回放并追查跨截面的证据",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "receipt",
+      "anchor": "snoopgauge/receipt.py",
+      "entry": "verify",
+      "distinct_outcome": "从多份可复读凭据提取可比较的证据集合",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "incident",
+      "anchor": "snoopgauge/verdict.py",
+      "entry": "attach_evidence",
+      "distinct_outcome": "在单设备镜像间把首个可证偏差和模型依赖区间变成可导出事实",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "web",
+      "anchor": "snoopgauge/web/main.js",
+      "entry": "listedIds",
+      "distinct_outcome": "在两个复算浏览窗口中共享明确带版本的证据引用",
+      "mechanism": "error_propagation"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "normalize",
+      "description": "同 ID 或同位置冲突整体拒绝",
+      "observable_failure": "位置撞期在第一步被接受"
+    },
+    {
+      "workflow_id": "ordering",
+      "description": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable_failure": "同一刻度的两份数据报被混为同一状态"
+    },
+    {
+      "workflow_id": "withdraw",
+      "description": "重复离开不延长，后续报告撤销等待",
+      "observable_failure": "后到的离开覆盖更早期限"
+    },
+    {
+      "workflow_id": "deadline",
+      "description": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable_failure": "错误刷新复活已经到期的资格"
+    },
+    {
+      "workflow_id": "routers",
+      "description": "静态路由资格与动态期限互不替代",
+      "observable_failure": "动态到期错误移除静态出口"
+    },
+    {
+      "workflow_id": "links",
+      "description": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable_failure": "断开期间报告污染重连后的转发表"
+    },
+    {
+      "workflow_id": "vlan",
+      "description": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable_failure": "共享端口将一条 VLAN 的资格泄漏到另一条"
+    },
+    {
+      "workflow_id": "forwarding",
+      "description": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable_failure": "把未登记组策略误用于本地组"
+    },
+    {
+      "workflow_id": "ingress",
+      "description": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable_failure": "转发已录制但不具备接入资格的包"
+    },
+    {
+      "workflow_id": "observation",
+      "description": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable_failure": "未覆盖错误升级为漏投"
+    },
+    {
+      "workflow_id": "totals",
+      "description": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable_failure": "把单包字节当成所有出口相加后的总数"
+    },
+    {
+      "workflow_id": "comparison",
+      "description": "同一输入下，差异视图只列实际出口集合变化",
+      "observable_failure": "把理由变化误计为新增或丢失端口"
+    },
+    {
+      "workflow_id": "closing",
+      "description": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable_failure": "把最后包的状态误当成录制末态"
+    },
+    {
+      "workflow_id": "receipt",
+      "description": "规则版本、规范输入与重算摘要须相符",
+      "observable_failure": "仅验证输入摘要错过结果不一致"
+    },
+    {
+      "workflow_id": "incident",
+      "description": "实际观察、策略预测和未知覆盖分别表达",
+      "observable_failure": "用捕获缺口重写发生时刻"
+    },
+    {
+      "workflow_id": "web",
+      "description": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable_failure": "视图在切换后仍显示旧录制的端口证据"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "normalize-1",
+      "task_type": "功能开发",
+      "capability_family": "事件时序与引用",
+      "subject": "recording",
+      "state": "待校验",
+      "invariant": "同 ID 或同位置冲突整体拒绝",
+      "observable": "带来源批次的多段录制对齐",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "normalize"
+      ],
+      "source_anchors": [
+        "snoopgauge/recording.py",
+        "snoopgauge/events.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/recording.py",
+          "snoopgauge/events.py"
+        ],
+        "functions": [
+          "parse_recording"
+        ]
+      },
+      "extension_seam_id": "normalize"
+    },
+    {
+      "id": "normalize-2",
+      "task_type": "功能优化",
+      "capability_family": "事件时序与引用",
+      "subject": "recording",
+      "state": "待校验",
+      "invariant": "同 ID 或同位置冲突整体拒绝",
+      "observable": "原始顺序保留但可追查校验阶段",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "normalize"
+      ],
+      "source_anchors": [
+        "snoopgauge/recording.py",
+        "snoopgauge/events.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/recording.py",
+          "snoopgauge/events.py"
+        ],
+        "functions": [
+          "parse_recording"
+        ]
+      }
+    },
+    {
+      "id": "normalize-3",
+      "task_type": "质量保障",
+      "capability_family": "事件时序与引用",
+      "subject": "recording",
+      "state": "待校验",
+      "invariant": "同 ID 或同位置冲突整体拒绝",
+      "observable": "以可控输入验证 倒序录制得到同一规范输入，并识别位置撞期在第一步被接受",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "normalize"
+      ],
+      "source_anchors": [
+        "snoopgauge/recording.py",
+        "snoopgauge/events.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/recording.py",
+          "snoopgauge/events.py"
+        ],
+        "functions": [
+          "parse_recording"
+        ]
+      }
+    },
+    {
+      "id": "normalize-4",
+      "task_type": "技术讨论",
+      "capability_family": "事件时序与引用",
+      "subject": "recording",
+      "state": "待校验",
+      "invariant": "同 ID 或同位置冲突整体拒绝",
+      "observable": "比较多段时间基准与 ID 边界",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "normalize"
+      ],
+      "source_anchors": [
+        "snoopgauge/recording.py",
+        "snoopgauge/events.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/recording.py",
+          "snoopgauge/events.py"
+        ],
+        "functions": [
+          "parse_recording"
+        ]
+      }
+    },
+    {
+      "id": "normalize-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "事件时序与引用",
+      "subject": "recording",
+      "state": "待校验",
+      "invariant": "同 ID 或同位置冲突整体拒绝",
+      "observable": "追溯录制规范化的首次可证偏离。预期 倒序录制得到同一规范输入，区分证据不足与位置撞期在第一步被接受",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "normalize"
+      ],
+      "source_anchors": [
+        "snoopgauge/recording.py",
+        "snoopgauge/events.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/recording.py",
+          "snoopgauge/events.py"
+        ],
+        "functions": [
+          "parse_recording"
+        ]
+      }
+    },
+    {
+      "id": "ordering-1",
+      "task_type": "功能开发",
+      "capability_family": "事件时序与引用",
+      "subject": "event",
+      "state": "同刻多事件",
+      "invariant": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable": "带上下界而非固定序号的不完整录制重建",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "ordering"
+      ],
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/events.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/replay.py",
+          "snoopgauge/events.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      },
+      "extension_seam_id": "ordering"
+    },
+    {
+      "id": "ordering-2",
+      "task_type": "功能优化",
+      "capability_family": "事件时序与引用",
+      "subject": "event",
+      "state": "同刻多事件",
+      "invariant": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable": "同刻视图支持显式游标与完整控制记录定位",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "ordering"
+      ],
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/events.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/replay.py",
+          "snoopgauge/events.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "ordering-3",
+      "task_type": "质量保障",
+      "capability_family": "事件时序与引用",
+      "subject": "event",
+      "state": "同刻多事件",
+      "invariant": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable": "以可控输入验证 b-deadline 无出口，b-after 恢复两个，并识别同一刻度的两份数据报被混为同一状态",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "ordering"
+      ],
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/events.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/replay.py",
+          "snoopgauge/events.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "ordering-4",
+      "task_type": "技术讨论",
+      "capability_family": "事件时序与引用",
+      "subject": "event",
+      "state": "同刻多事件",
+      "invariant": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable": "用不同状态采样方式解释同刻先后误差",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "ordering"
+      ],
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/events.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/replay.py",
+          "snoopgauge/events.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "ordering-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "事件时序与引用",
+      "subject": "event",
+      "state": "同刻多事件",
+      "invariant": "失效在首事件前发生，后续动作按 seq 生效",
+      "observable": "追溯同刻位置回放的首次可证偏离。预期 b-deadline 无出口，b-after 恢复两个，区分证据不足与同一刻度的两份数据报被混为同一状态",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "ordering"
+      ],
+      "source_anchors": [
+        "snoopgauge/replay.py",
+        "snoopgauge/events.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/replay.py",
+          "snoopgauge/events.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "withdraw-1",
+      "task_type": "功能开发",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "等待离开",
+      "invariant": "重复离开不延长，后续报告撤销等待",
+      "observable": "对共享端口附上逐主机来源和按源订阅",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "withdraw"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      },
+      "extension_seam_id": "withdraw"
+    },
+    {
+      "id": "withdraw-2",
+      "task_type": "功能优化",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "等待离开",
+      "invariant": "重复离开不延长，后续报告撤销等待",
+      "observable": "用有来源的组特定查询驱动确认过程",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "withdraw"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "withdraw-3",
+      "task_type": "质量保障",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "等待离开",
+      "invariant": "重复离开不延长，后续报告撤销等待",
+      "observable": "以可控输入验证 p-wait 中两策略的 desk 有不同期限，并识别后到的离开覆盖更早期限",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "withdraw"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "withdraw-4",
+      "task_type": "技术讨论",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "等待离开",
+      "invariant": "重复离开不延长，后续报告撤销等待",
+      "observable": "选择端口级或报告来源级等待的兼容边界",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "withdraw"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "withdraw-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "等待离开",
+      "invariant": "重复离开不延长，后续报告撤销等待",
+      "observable": "追溯监听离开等待的首次可证偏离。预期 p-wait 中两策略的 desk 有不同期限，区分证据不足与后到的离开覆盖更早期限",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "withdraw"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "apply"
+        ]
+      }
+    },
+    {
+      "id": "deadline-1",
+      "task_type": "功能开发",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "恰到期",
+      "invariant": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable": "跨窗口保存可复用的期限活跃区间",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "deadline"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/journal.py"
+        ],
+        "functions": [
+          "expire"
+        ]
+      },
+      "extension_seam_id": "deadline"
+    },
+    {
+      "id": "deadline-2",
+      "task_type": "功能优化",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "恰到期",
+      "invariant": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable": "在期限视图展示同一来源的多次续期和废止",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "deadline"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/journal.py"
+        ],
+        "functions": [
+          "expire"
+        ]
+      }
+    },
+    {
+      "id": "deadline-3",
+      "task_type": "质量保障",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "恰到期",
+      "invariant": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable": "以可控输入验证 b-deadline 记录三条分 VLAN 的过期事实，并识别错误刷新复活已经到期的资格",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "deadline"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/journal.py"
+        ],
+        "functions": [
+          "expire"
+        ]
+      }
+    },
+    {
+      "id": "deadline-4",
+      "task_type": "技术讨论",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "恰到期",
+      "invariant": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable": "比较全表扫描、期限堆和时间轮对证据顺序的影响",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "deadline"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/journal.py"
+        ],
+        "functions": [
+          "expire"
+        ]
+      }
+    },
+    {
+      "id": "deadline-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "监听与链路收敛",
+      "subject": "listener",
+      "state": "恰到期",
+      "invariant": "成员和动态路由到期在当刻第一条事件前可见",
+      "observable": "追溯表项到期的首次可证偏离。预期 b-deadline 记录三条分 VLAN 的过期事实，区分证据不足与错误刷新复活已经到期的资格",
+      "primary_mechanism": "resource_lifecycle",
+      "workflow_ids": [
+        "deadline"
+      ],
+      "source_anchors": [
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/journal.py"
+        ],
+        "functions": [
+          "expire"
+        ]
+      }
+    },
+    {
+      "id": "routers-1",
+      "task_type": "功能开发",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "router",
+      "state": "动态过期",
+      "invariant": "静态路由资格与动态期限互不替代",
+      "observable": "供核对静态和动态资格冲突的端口资格核对",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "routers"
+      ],
+      "source_anchors": [
+        "snoopgauge/routers.py",
+        "snoopgauge/policy.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/routers.py",
+          "snoopgauge/policy.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "for_port"
+        ]
+      },
+      "extension_seam_id": "routers"
+    },
+    {
+      "id": "routers-2",
+      "task_type": "功能优化",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "router",
+      "state": "动态过期",
+      "invariant": "静态路由资格与动态期限互不替代",
+      "observable": "在逐包视图关联组特定查询涉及的监听状态",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "routers"
+      ],
+      "source_anchors": [
+        "snoopgauge/routers.py",
+        "snoopgauge/policy.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/routers.py",
+          "snoopgauge/policy.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "for_port"
+        ]
+      }
+    },
+    {
+      "id": "routers-3",
+      "task_type": "质量保障",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "router",
+      "state": "动态过期",
+      "invariant": "静态路由资格与动态期限互不替代",
+      "observable": "以可控输入验证 p-expired 两策略的 route 不同，aux 静态仍有效，并识别动态到期错误移除静态出口",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "routers"
+      ],
+      "source_anchors": [
+        "snoopgauge/routers.py",
+        "snoopgauge/policy.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/routers.py",
+          "snoopgauge/policy.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "for_port"
+        ]
+      }
+    },
+    {
+      "id": "routers-4",
+      "task_type": "技术讨论",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "router",
+      "state": "动态过期",
+      "invariant": "静态路由资格与动态期限互不替代",
+      "observable": "评估按 VLAN 或按组分别保留查询来源的成本",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "routers"
+      ],
+      "source_anchors": [
+        "snoopgauge/routers.py",
+        "snoopgauge/policy.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/routers.py",
+          "snoopgauge/policy.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "for_port"
+        ]
+      }
+    },
+    {
+      "id": "routers-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "router",
+      "state": "动态过期",
+      "invariant": "静态路由资格与动态期限互不替代",
+      "observable": "追溯路由器端口发现的首次可证偏离。预期 p-expired 两策略的 route 不同，aux 静态仍有效，区分证据不足与动态到期错误移除静态出口",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "routers"
+      ],
+      "source_anchors": [
+        "snoopgauge/routers.py",
+        "snoopgauge/policy.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/routers.py",
+          "snoopgauge/policy.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "for_port"
+        ]
+      }
+    },
+    {
+      "id": "links-1",
+      "task_type": "功能开发",
+      "capability_family": "监听与链路收敛",
+      "subject": "link",
+      "state": "已重连",
+      "invariant": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable": "对照镜像证明跨交换机的不同故障历史",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "links"
+      ],
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "flush"
+        ]
+      },
+      "extension_seam_id": "links"
+    },
+    {
+      "id": "links-2",
+      "task_type": "功能优化",
+      "capability_family": "监听与链路收敛",
+      "subject": "link",
+      "state": "已重连",
+      "invariant": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable": "重连时在时间线提供按 VLAN 的表项改动范围",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "links"
+      ],
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "flush"
+        ]
+      }
+    },
+    {
+      "id": "links-3",
+      "task_type": "质量保障",
+      "capability_family": "监听与链路收敛",
+      "subject": "link",
+      "state": "已重连",
+      "invariant": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable": "以可控输入验证 p-restored 的 leaf 代次为 2 且无监听，并识别断开期间报告污染重连后的转发表",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "links"
+      ],
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "flush"
+        ]
+      }
+    },
+    {
+      "id": "links-4",
+      "task_type": "技术讨论",
+      "capability_family": "监听与链路收敛",
+      "subject": "link",
+      "state": "已重连",
+      "invariant": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable": "评估使用代次失效或同步物理清表",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "links"
+      ],
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "flush"
+        ]
+      }
+    },
+    {
+      "id": "links-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "监听与链路收敛",
+      "subject": "link",
+      "state": "已重连",
+      "invariant": "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+      "observable": "追溯断开再恢复的首次可证偏离。预期 p-restored 的 leaf 代次为 2 且无监听，区分证据不足与断开期间报告污染重连后的转发表",
+      "primary_mechanism": "recovery_rollback",
+      "workflow_ids": [
+        "links"
+      ],
+      "source_anchors": [
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/members.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/members.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "flush"
+        ]
+      }
+    },
+    {
+      "id": "vlan-1",
+      "task_type": "功能开发",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "lane",
+      "state": "物理端口共享",
+      "invariant": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable": "跨设备映射 VLAN 标签并保留单段范围",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "vlan"
+      ],
+      "source_anchors": [
+        "snoopgauge/topology.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/recording.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/topology.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/recording.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      },
+      "extension_seam_id": "vlan"
+    },
+    {
+      "id": "vlan-2",
+      "task_type": "功能优化",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "lane",
+      "state": "物理端口共享",
+      "invariant": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable": "用 VLAN 选择保留跨 VLAN 链路证据定位",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "vlan"
+      ],
+      "source_anchors": [
+        "snoopgauge/topology.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/recording.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/topology.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/recording.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "vlan-3",
+      "task_type": "质量保障",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "lane",
+      "state": "物理端口共享",
+      "invariant": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable": "以可控输入验证 p-lab 交付 aux 和 lab，leaf 维持其他 VLAN 原因，并识别共享端口将一条 VLAN 的资格泄漏到另一条",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "vlan"
+      ],
+      "source_anchors": [
+        "snoopgauge/topology.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/recording.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/topology.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/recording.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "vlan-4",
+      "task_type": "技术讨论",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "lane",
+      "state": "物理端口共享",
+      "invariant": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable": "比较先按 VLAN 分区与按端口多归属索引",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "vlan"
+      ],
+      "source_anchors": [
+        "snoopgauge/topology.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/recording.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/topology.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/recording.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "vlan-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "lane",
+      "state": "物理端口共享",
+      "invariant": "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+      "observable": "追溯同组 VLAN 隔离的首次可证偏离。预期 p-lab 交付 aux 和 lab，leaf 维持其他 VLAN 原因，区分证据不足与共享端口将一条 VLAN 的资格泄漏到另一条",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "vlan"
+      ],
+      "source_anchors": [
+        "snoopgauge/topology.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/recording.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/topology.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/recording.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "forwarding-1",
+      "task_type": "功能开发",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "普通未知或链路本地组",
+      "invariant": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable": "检查按组播 MAC 建表设备的地址折叠影响",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "forwarding"
+      ],
+      "source_anchors": [
+        "snoopgauge/addresses.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/addresses.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "is_link_local"
+        ]
+      },
+      "extension_seam_id": "forwarding"
+    },
+    {
+      "id": "forwarding-2",
+      "task_type": "功能优化",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "普通未知或链路本地组",
+      "invariant": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable": "双策略支持选择域及生效区间的规则预演",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "forwarding"
+      ],
+      "source_anchors": [
+        "snoopgauge/addresses.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/addresses.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "is_link_local"
+        ]
+      }
+    },
+    {
+      "id": "forwarding-3",
+      "task_type": "质量保障",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "普通未知或链路本地组",
+      "invariant": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable": "以可控输入验证 p-local 两侧相同而 p-unknown 分叉，并识别把未登记组策略误用于本地组",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "forwarding"
+      ],
+      "source_anchors": [
+        "snoopgauge/addresses.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/addresses.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "is_link_local"
+        ]
+      }
+    },
+    {
+      "id": "forwarding-4",
+      "task_type": "技术讨论",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "普通未知或链路本地组",
+      "invariant": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable": "比较组键和组播 MAC 键在复用表项上的影响",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "forwarding"
+      ],
+      "source_anchors": [
+        "snoopgauge/addresses.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/addresses.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "is_link_local"
+        ]
+      }
+    },
+    {
+      "id": "forwarding-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "普通未知或链路本地组",
+      "invariant": "未知组策略不能覆盖本地组和已登记组的逻辑",
+      "observable": "追溯分组裁决的首次可证偏离。预期 p-local 两侧相同而 p-unknown 分叉，区分证据不足与把未登记组策略误用于本地组",
+      "primary_mechanism": "policy_rules",
+      "workflow_ids": [
+        "forwarding"
+      ],
+      "source_anchors": [
+        "snoopgauge/addresses.py",
+        "snoopgauge/forwarding.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/addresses.py",
+          "snoopgauge/forwarding.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "is_link_local"
+        ]
+      }
+    },
+    {
+      "id": "ingress-1",
+      "task_type": "功能开发",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "入口链路断开",
+      "invariant": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable": "验证互联链路入口与对端镜像是否构成同份报文",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "ingress"
+      ],
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/forwarding.py",
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      },
+      "extension_seam_id": "ingress"
+    },
+    {
+      "id": "ingress-2",
+      "task_type": "功能优化",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "入口链路断开",
+      "invariant": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable": "诊断视图汇合入口否决和仍在维护的出口状态",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "ingress"
+      ],
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/forwarding.py",
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "ingress-3",
+      "task_type": "质量保障",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "入口链路断开",
+      "invariant": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable": "以可控输入验证 b-down-source 没有出口且给出入口原因，并识别转发已录制但不具备接入资格的包",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "ingress"
+      ],
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/forwarding.py",
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "ingress-4",
+      "task_type": "技术讨论",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "入口链路断开",
+      "invariant": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable": "评估于录制校验拒绝或保留模型裁决证据",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "ingress"
+      ],
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/forwarding.py",
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "ingress-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "VLAN 裁决与路由器资格",
+      "subject": "packet",
+      "state": "入口链路断开",
+      "invariant": "不活动入口不会产生出口，即使其他端口仍资格有效",
+      "observable": "追溯断开入口裁决的首次可证偏离。预期 b-down-source 没有出口且给出入口原因，区分证据不足与转发已录制但不具备接入资格的包",
+      "primary_mechanism": "state_machine",
+      "workflow_ids": [
+        "ingress"
+      ],
+      "source_anchors": [
+        "snoopgauge/forwarding.py",
+        "snoopgauge/links.py",
+        "snoopgauge/replay.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/forwarding.py",
+          "snoopgauge/links.py",
+          "snoopgauge/replay.py"
+        ],
+        "functions": [
+          "decide"
+        ]
+      }
+    },
+    {
+      "id": "observation-1",
+      "task_type": "功能开发",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "tap",
+      "state": "部分且重叠覆盖",
+      "invariant": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable": "在有限镜像资源内生成区分策略的复核计划",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "observation"
+      ],
+      "source_anchors": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/coverage.py",
+          "snoopgauge/sightings.py",
+          "snoopgauge/verdict.py"
+        ],
+        "functions": [
+          "grade"
+        ]
+      },
+      "extension_seam_id": "observation"
+    },
+    {
+      "id": "observation-2",
+      "task_type": "功能优化",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "tap",
+      "state": "部分且重叠覆盖",
+      "invariant": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable": "将镜像核对扩展到有覆盖来源的多副本判断",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "observation"
+      ],
+      "source_anchors": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/coverage.py",
+          "snoopgauge/sightings.py",
+          "snoopgauge/verdict.py"
+        ],
+        "functions": [
+          "grade"
+        ]
+      }
+    },
+    {
+      "id": "observation-3",
+      "task_type": "质量保障",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "tap",
+      "state": "部分且重叠覆盖",
+      "invariant": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable": "以可控输入验证 p-wait 的 leaf 命中两窗，p-end 的 desk 未覆盖，并识别未覆盖错误升级为漏投",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "observation"
+      ],
+      "source_anchors": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/coverage.py",
+          "snoopgauge/sightings.py",
+          "snoopgauge/verdict.py"
+        ],
+        "functions": [
+          "grade"
+        ]
+      }
+    },
+    {
+      "id": "observation-4",
+      "task_type": "技术讨论",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "tap",
+      "state": "部分且重叠覆盖",
+      "invariant": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable": "比较选择覆盖并集与保持逐窗口独立证据的成本",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "observation"
+      ],
+      "source_anchors": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/coverage.py",
+          "snoopgauge/sightings.py",
+          "snoopgauge/verdict.py"
+        ],
+        "functions": [
+          "grade"
+        ]
+      }
+    },
+    {
+      "id": "observation-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "tap",
+      "state": "部分且重叠覆盖",
+      "invariant": "覆盖为空代表未知，相交覆盖只确立二元事实",
+      "observable": "追溯镜像判定的首次可证偏离。预期 p-wait 的 leaf 命中两窗，p-end 的 desk 未覆盖，区分证据不足与未覆盖错误升级为漏投",
+      "primary_mechanism": "time_semantics",
+      "workflow_ids": [
+        "observation"
+      ],
+      "source_anchors": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/coverage.py",
+          "snoopgauge/sightings.py",
+          "snoopgauge/verdict.py"
+        ],
+        "functions": [
+          "grade"
+        ]
+      }
+    },
+    {
+      "id": "totals-1",
+      "task_type": "功能开发",
+      "capability_family": "策略与计量",
+      "subject": "packet",
+      "state": "多出口",
+      "invariant": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable": "为镜像规划估算跨端口字节预算和重复覆盖",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "totals"
+      ],
+      "source_anchors": [
+        "snoopgauge/metrics.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/metrics.py",
+          "snoopgauge/verdict.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "tally"
+        ]
+      },
+      "extension_seam_id": "totals"
+    },
+    {
+      "id": "totals-2",
+      "task_type": "功能优化",
+      "capability_family": "策略与计量",
+      "subject": "packet",
+      "state": "多出口",
+      "invariant": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable": "统计视图允许从端口副本追溯贡献报文及覆盖边界",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "totals"
+      ],
+      "source_anchors": [
+        "snoopgauge/metrics.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/metrics.py",
+          "snoopgauge/verdict.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "tally"
+        ]
+      }
+    },
+    {
+      "id": "totals-3",
+      "task_type": "质量保障",
+      "capability_family": "策略与计量",
+      "subject": "packet",
+      "state": "多出口",
+      "invariant": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable": "以可控输入验证 VLAN 110 的 aux 共有九份并保持独立字节量，并识别把单包字节当成所有出口相加后的总数",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "totals"
+      ],
+      "source_anchors": [
+        "snoopgauge/metrics.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/metrics.py",
+          "snoopgauge/verdict.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "tally"
+        ]
+      }
+    },
+    {
+      "id": "totals-4",
+      "task_type": "技术讨论",
+      "capability_family": "策略与计量",
+      "subject": "packet",
+      "state": "多出口",
+      "invariant": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable": "比较保留细粒度累加来源与输出成本",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "totals"
+      ],
+      "source_anchors": [
+        "snoopgauge/metrics.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/metrics.py",
+          "snoopgauge/verdict.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "tally"
+        ]
+      }
+    },
+    {
+      "id": "totals-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "策略与计量",
+      "subject": "packet",
+      "state": "多出口",
+      "invariant": "每端口副本字节单独汇总，镜像不改变预测",
+      "observable": "追溯端口副本计量的首次可证偏离。预期 VLAN 110 的 aux 共有九份并保持独立字节量，区分证据不足与把单包字节当成所有出口相加后的总数",
+      "primary_mechanism": "capacity",
+      "workflow_ids": [
+        "totals"
+      ],
+      "source_anchors": [
+        "snoopgauge/metrics.py",
+        "snoopgauge/verdict.py",
+        "snoopgauge/forwarding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/metrics.py",
+          "snoopgauge/verdict.py",
+          "snoopgauge/forwarding.py"
+        ],
+        "functions": [
+          "tally"
+        ]
+      }
+    },
+    {
+      "id": "comparison-1",
+      "task_type": "功能开发",
+      "capability_family": "策略与计量",
+      "subject": "policy",
+      "state": "基线及候选已完成",
+      "invariant": "同一输入下，差异视图只列实际出口集合变化",
+      "observable": "输出有限监测点可以区分的策略子集",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "comparison"
+      ],
+      "source_anchors": [
+        "snoopgauge/delta.py",
+        "snoopgauge/workbench.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/delta.py",
+          "snoopgauge/workbench.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "policy_delta"
+        ]
+      },
+      "extension_seam_id": "comparison"
+    },
+    {
+      "id": "comparison-2",
+      "task_type": "功能优化",
+      "capability_family": "策略与计量",
+      "subject": "policy",
+      "state": "基线及候选已完成",
+      "invariant": "同一输入下，差异视图只列实际出口集合变化",
+      "observable": "增量策略按作用域与期限保留实际生效来源",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "comparison"
+      ],
+      "source_anchors": [
+        "snoopgauge/delta.py",
+        "snoopgauge/workbench.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/delta.py",
+          "snoopgauge/workbench.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "policy_delta"
+        ]
+      }
+    },
+    {
+      "id": "comparison-3",
+      "task_type": "质量保障",
+      "capability_family": "策略与计量",
+      "subject": "policy",
+      "state": "基线及候选已完成",
+      "invariant": "同一输入下，差异视图只列实际出口集合变化",
+      "observable": "以可控输入验证 p-unknown 有变化，p-local 没有，并识别把理由变化误计为新增或丢失端口",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "comparison"
+      ],
+      "source_anchors": [
+        "snoopgauge/delta.py",
+        "snoopgauge/workbench.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/delta.py",
+          "snoopgauge/workbench.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "policy_delta"
+        ]
+      }
+    },
+    {
+      "id": "comparison-4",
+      "task_type": "技术讨论",
+      "capability_family": "策略与计量",
+      "subject": "policy",
+      "state": "基线及候选已完成",
+      "invariant": "同一输入下，差异视图只列实际出口集合变化",
+      "observable": "比较配对回放与中间状态共享的差异归因风险",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "comparison"
+      ],
+      "source_anchors": [
+        "snoopgauge/delta.py",
+        "snoopgauge/workbench.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/delta.py",
+          "snoopgauge/workbench.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "policy_delta"
+        ]
+      }
+    },
+    {
+      "id": "comparison-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "策略与计量",
+      "subject": "policy",
+      "state": "基线及候选已完成",
+      "invariant": "同一输入下，差异视图只列实际出口集合变化",
+      "observable": "追溯出口差异的首次可证偏离。预期 p-unknown 有变化，p-local 没有，区分证据不足与把理由变化误计为新增或丢失端口",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "comparison"
+      ],
+      "source_anchors": [
+        "snoopgauge/delta.py",
+        "snoopgauge/workbench.py",
+        "snoopgauge/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/delta.py",
+          "snoopgauge/workbench.py",
+          "snoopgauge/policy.py"
+        ],
+        "functions": [
+          "policy_delta"
+        ]
+      }
+    },
+    {
+      "id": "closing-1",
+      "task_type": "功能开发",
+      "capability_family": "截面与复算",
+      "subject": "recording",
+      "state": "最后控制事件后仍覆盖",
+      "invariant": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable": "任意截面恢复独立回放并追查跨截面的证据",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "closing"
+      ],
+      "source_anchors": [
+        "snoopgauge/snapshot.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/snapshot.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "closing_state"
+        ]
+      },
+      "extension_seam_id": "closing"
+    },
+    {
+      "id": "closing-2",
+      "task_type": "功能优化",
+      "capability_family": "截面与复算",
+      "subject": "recording",
+      "state": "最后控制事件后仍覆盖",
+      "invariant": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable": "从窗口末态跳到实际失效和来源控制事件",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "closing"
+      ],
+      "source_anchors": [
+        "snoopgauge/snapshot.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/snapshot.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "closing_state"
+        ]
+      }
+    },
+    {
+      "id": "closing-3",
+      "task_type": "质量保障",
+      "capability_family": "截面与复算",
+      "subject": "recording",
+      "state": "最后控制事件后仍覆盖",
+      "invariant": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable": "以可控输入验证 b-tail 到第 10 刻度过期，末态动态路由为空，并识别把最后包的状态误当成录制末态",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "closing"
+      ],
+      "source_anchors": [
+        "snoopgauge/snapshot.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/snapshot.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "closing_state"
+        ]
+      }
+    },
+    {
+      "id": "closing-4",
+      "task_type": "技术讨论",
+      "capability_family": "截面与复算",
+      "subject": "recording",
+      "state": "最后控制事件后仍覆盖",
+      "invariant": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable": "评估物化多个快照与从历史重播的时间和空间",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "closing"
+      ],
+      "source_anchors": [
+        "snoopgauge/snapshot.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/snapshot.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "closing_state"
+        ]
+      }
+    },
+    {
+      "id": "closing-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "截面与复算",
+      "subject": "recording",
+      "state": "最后控制事件后仍覆盖",
+      "invariant": "最后事件与覆盖尾部之间的期限变化可见",
+      "observable": "追溯窗口末态的首次可证偏离。预期 b-tail 到第 10 刻度过期，末态动态路由为空，区分证据不足与把最后包的状态误当成录制末态",
+      "primary_mechanism": "snapshot_consistency",
+      "workflow_ids": [
+        "closing"
+      ],
+      "source_anchors": [
+        "snoopgauge/snapshot.py",
+        "snoopgauge/replay.py",
+        "snoopgauge/routers.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/snapshot.py",
+          "snoopgauge/replay.py",
+          "snoopgauge/routers.py"
+        ],
+        "functions": [
+          "closing_state"
+        ]
+      }
+    },
+    {
+      "id": "receipt-1",
+      "task_type": "功能开发",
+      "capability_family": "截面与复算",
+      "subject": "receipt",
+      "state": "待验证",
+      "invariant": "规则版本、规范输入与重算摘要须相符",
+      "observable": "从多份可复读凭据提取可比较的证据集合",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "receipt"
+      ],
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/workbench.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/receipt.py",
+          "snoopgauge/codec.py",
+          "snoopgauge/workbench.py"
+        ],
+        "functions": [
+          "verify"
+        ]
+      },
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "receipt-2",
+      "task_type": "功能优化",
+      "capability_family": "截面与复算",
+      "subject": "receipt",
+      "state": "待验证",
+      "invariant": "规则版本、规范输入与重算摘要须相符",
+      "observable": "凭据导入提供版本兼容窗口和差异定位",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "receipt"
+      ],
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/workbench.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/receipt.py",
+          "snoopgauge/codec.py",
+          "snoopgauge/workbench.py"
+        ],
+        "functions": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "id": "receipt-3",
+      "task_type": "质量保障",
+      "capability_family": "截面与复算",
+      "subject": "receipt",
+      "state": "待验证",
+      "invariant": "规则版本、规范输入与重算摘要须相符",
+      "observable": "以可控输入验证 原始凭据通过，修改策略后被拒绝，并识别仅验证输入摘要错过结果不一致",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "receipt"
+      ],
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/workbench.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/receipt.py",
+          "snoopgauge/codec.py",
+          "snoopgauge/workbench.py"
+        ],
+        "functions": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "id": "receipt-4",
+      "task_type": "技术讨论",
+      "capability_family": "截面与复算",
+      "subject": "receipt",
+      "state": "待验证",
+      "invariant": "规则版本、规范输入与重算摘要须相符",
+      "observable": "比较端口证据的完整摘要与分段摘要的复核边界",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "receipt"
+      ],
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/workbench.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/receipt.py",
+          "snoopgauge/codec.py",
+          "snoopgauge/workbench.py"
+        ],
+        "functions": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "id": "receipt-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "截面与复算",
+      "subject": "receipt",
+      "state": "待验证",
+      "invariant": "规则版本、规范输入与重算摘要须相符",
+      "observable": "追溯导出和复读凭据的首次可证偏离。预期 原始凭据通过，修改策略后被拒绝，区分证据不足与仅验证输入摘要错过结果不一致",
+      "primary_mechanism": "versioning_audit",
+      "workflow_ids": [
+        "receipt"
+      ],
+      "source_anchors": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/workbench.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/receipt.py",
+          "snoopgauge/codec.py",
+          "snoopgauge/workbench.py"
+        ],
+        "functions": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "id": "incident-1",
+      "task_type": "功能开发",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "sighting",
+      "state": "录制空窗临界",
+      "invariant": "实际观察、策略预测和未知覆盖分别表达",
+      "observable": "在单设备镜像间把首个可证偏差和模型依赖区间变成可导出事实",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "incident"
+      ],
+      "source_anchors": [
+        "snoopgauge/verdict.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/verdict.py",
+          "snoopgauge/coverage.py",
+          "snoopgauge/delta.py"
+        ],
+        "functions": [
+          "attach_evidence"
+        ]
+      },
+      "extension_seam_id": "incident"
+    },
+    {
+      "id": "incident-2",
+      "task_type": "功能优化",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "sighting",
+      "state": "录制空窗临界",
+      "invariant": "实际观察、策略预测和未知覆盖分别表达",
+      "observable": "来源视图允许对照有证和不可证的先后窗口",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "incident"
+      ],
+      "source_anchors": [
+        "snoopgauge/verdict.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/verdict.py",
+          "snoopgauge/coverage.py",
+          "snoopgauge/delta.py"
+        ],
+        "functions": [
+          "attach_evidence"
+        ]
+      }
+    },
+    {
+      "id": "incident-3",
+      "task_type": "质量保障",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "sighting",
+      "state": "录制空窗临界",
+      "invariant": "实际观察、策略预测和未知覆盖分别表达",
+      "observable": "以可控输入验证 i-during 的 leaf 未覆盖，i-after 已确认，并识别用捕获缺口重写发生时刻",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "incident"
+      ],
+      "source_anchors": [
+        "snoopgauge/verdict.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/verdict.py",
+          "snoopgauge/coverage.py",
+          "snoopgauge/delta.py"
+        ],
+        "functions": [
+          "attach_evidence"
+        ]
+      }
+    },
+    {
+      "id": "incident-4",
+      "task_type": "技术讨论",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "sighting",
+      "state": "录制空窗临界",
+      "invariant": "实际观察、策略预测和未知覆盖分别表达",
+      "observable": "比较事后真实证据和反事实重放的证据等级",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "incident"
+      ],
+      "source_anchors": [
+        "snoopgauge/verdict.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/verdict.py",
+          "snoopgauge/coverage.py",
+          "snoopgauge/delta.py"
+        ],
+        "functions": [
+          "attach_evidence"
+        ]
+      }
+    },
+    {
+      "id": "incident-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "镜像覆盖与逐端口证据",
+      "subject": "sighting",
+      "state": "录制空窗临界",
+      "invariant": "实际观察、策略预测和未知覆盖分别表达",
+      "observable": "追溯恢复窗口镜像复核的首次可证偏离。预期 i-during 的 leaf 未覆盖，i-after 已确认，区分证据不足与用捕获缺口重写发生时刻",
+      "primary_mechanism": "lineage",
+      "workflow_ids": [
+        "incident"
+      ],
+      "source_anchors": [
+        "snoopgauge/verdict.py",
+        "snoopgauge/coverage.py",
+        "snoopgauge/delta.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/verdict.py",
+          "snoopgauge/coverage.py",
+          "snoopgauge/delta.py"
+        ],
+        "functions": [
+          "attach_evidence"
+        ]
+      }
+    },
+    {
+      "id": "web-1",
+      "task_type": "功能开发",
+      "capability_family": "工作台证据查阅",
+      "subject": "workbench",
+      "state": "选中报文或事件",
+      "invariant": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable": "在两个复算浏览窗口中共享明确带版本的证据引用",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "web"
+      ],
+      "source_anchors": [
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/web/main.js",
+          "snoopgauge/web/stream.js",
+          "snoopgauge/web/inspector.js"
+        ],
+        "functions": [
+          "listedIds"
+        ]
+      },
+      "extension_seam_id": "web"
+    },
+    {
+      "id": "web-2",
+      "task_type": "功能优化",
+      "capability_family": "工作台证据查阅",
+      "subject": "workbench",
+      "state": "选中报文或事件",
+      "invariant": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable": "从差异视图并排检查同份报文的两侧证据",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "web"
+      ],
+      "source_anchors": [
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/web/main.js",
+          "snoopgauge/web/stream.js",
+          "snoopgauge/web/inspector.js"
+        ],
+        "functions": [
+          "listedIds"
+        ]
+      }
+    },
+    {
+      "id": "web-3",
+      "task_type": "质量保障",
+      "capability_family": "工作台证据查阅",
+      "subject": "workbench",
+      "state": "选中报文或事件",
+      "invariant": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable": "以可控输入验证 浏览器查看数据报、控制、策略差异和末态，并识别视图在切换后仍显示旧录制的端口证据",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "web"
+      ],
+      "source_anchors": [
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/web/main.js",
+          "snoopgauge/web/stream.js",
+          "snoopgauge/web/inspector.js"
+        ],
+        "functions": [
+          "listedIds"
+        ]
+      }
+    },
+    {
+      "id": "web-4",
+      "task_type": "技术讨论",
+      "capability_family": "工作台证据查阅",
+      "subject": "workbench",
+      "state": "选中报文或事件",
+      "invariant": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable": "权衡浏览器加载完整逐包证据或按游标取用的限制",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "web"
+      ],
+      "source_anchors": [
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/web/main.js",
+          "snoopgauge/web/stream.js",
+          "snoopgauge/web/inspector.js"
+        ],
+        "functions": [
+          "listedIds"
+        ]
+      }
+    },
+    {
+      "id": "web-5",
+      "task_type": "问题排查与诊断",
+      "capability_family": "工作台证据查阅",
+      "subject": "workbench",
+      "state": "选中报文或事件",
+      "invariant": "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+      "observable": "追溯浏览器回放的首次可证偏离。预期 浏览器查看数据报、控制、策略差异和末态，区分证据不足与视图在切换后仍显示旧录制的端口证据",
+      "primary_mechanism": "error_propagation",
+      "workflow_ids": [
+        "web"
+      ],
+      "source_anchors": [
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "snoopgauge/web/main.js",
+          "snoopgauge/web/stream.js",
+          "snoopgauge/web/inspector.js"
+        ],
+        "functions": [
+          "listedIds"
+        ]
+      }
+    }
+  ]
+}

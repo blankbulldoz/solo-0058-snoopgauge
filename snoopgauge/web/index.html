@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听栅 · 二层组播回放台</title>
+<link rel="stylesheet" href="/assets/layout.css">
+<link rel="stylesheet" href="/assets/workbench.css">
+<script type="module" src="/assets/main.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>听栅</h1><p>二层组播回放台</p></div></div>
+  <div class="toolbar">
+    <label for="sample">录制样例</label>
+    <select id="sample"><option value="bench">青砾楼 · 双 VLAN</option><option value="boundary">薄桁楼 · 计时边界</option><option value="incident">雾梁楼 · 恢复窗口</option></select>
+    <button id="edit">编辑 / 导入</button><button id="seal" class="bright" disabled>导出凭据</button>
+  </div>
+</header>
+<main>
+  <section class="mast-body" aria-labelledby="title">
+    <div><p class="caption">录制窗口</p><h2 id="title">正在载入录制</h2><p id="context"></p></div>
+    <dl id="summary" class="totals"></dl>
+  </section>
+  <p id="status" role="status" class="status" hidden></p>
+  <section class="console" aria-label="录制检查">
+    <div class="traffic">
+      <div class="traffic-head">
+        <nav aria-label="回放视图"><button data-tab="frames" aria-pressed="true">数据报</button><button data-tab="journal" aria-pressed="false">控制事件</button><button data-tab="changes" aria-pressed="false">策略对照</button><button data-tab="closing" aria-pressed="false">窗口末态</button></nav>
+        <div class="filters"><label>VLAN <select id="lane"><option value="">全部</option></select></label><label>策略 <select id="policy"><option value="left">基线</option><option value="right">候选</option></select></label></div>
+      </div>
+      <div id="stream" class="table-scroll" tabindex="0" aria-label="录制明细"></div>
+    </div>
+    <aside id="inspector" class="inspector" aria-label="出口证据"></aside>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form">
+    <div class="editor-head"><h2 id="editor-title">录制、策略与镜像证据</h2><button id="close-editor" type="button" aria-label="关闭">×</button></div>
+    <label for="load">从录制 JSON 或回放凭据载入</label><input id="load" type="file" accept=".json,application/json">
+    <label for="document">工作记录 JSON</label><textarea id="document" spellcheck="false" required></textarea>
+    <p id="editor-status" role="status" class="status" hidden></p>
+    <div class="editor-actions"><button type="button" id="export-input">导出工作记录</button><button type="submit" id="apply" class="bright">运行回放</button></div>
+  </form>
+</dialog>
+</body>
+</html>

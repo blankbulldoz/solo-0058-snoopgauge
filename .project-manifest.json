@@ -1,0 +1,509 @@
+{
+  "project_name": "Snoopgauge",
+  "project_shape": "fullstack",
+  "description": "单台二层交换机的 IPv4 组播转发录制回放及镜像覆盖核对工作台。",
+  "modules": [
+    {
+      "id": "gateway",
+      "name": "HTTP 输入和响应",
+      "responsibility": "HTTP 输入和响应",
+      "owned_facts": "方法、请求大小和错误状态",
+      "consumers": [
+        "application",
+        "workspace"
+      ],
+      "paths": [
+        "snoopgauge/server.py",
+        "snoopgauge/codec.py",
+        "snoopgauge/fields.py"
+      ]
+    },
+    {
+      "id": "workspace",
+      "name": "浏览器回放工作台",
+      "responsibility": "浏览器回放工作台",
+      "owned_facts": "当前录制、策略侧、VLAN 和选中事件",
+      "consumers": [
+        "gateway"
+      ],
+      "paths": [
+        "snoopgauge/web/index.html",
+        "snoopgauge/web/main.js",
+        "snoopgauge/web/stream.js",
+        "snoopgauge/web/inspector.js",
+        "snoopgauge/web/editor.js"
+      ]
+    },
+    {
+      "id": "ingest",
+      "name": "录制输入与引用归一化",
+      "responsibility": "录制输入与引用归一化",
+      "owned_facts": "VLAN 端口集、事件身份、顺序和 IPv4 地址",
+      "consumers": [
+        "application",
+        "clock",
+        "forward"
+      ],
+      "paths": [
+        "snoopgauge/topology.py",
+        "snoopgauge/events.py",
+        "snoopgauge/recording.py",
+        "snoopgauge/addresses.py"
+      ]
+    },
+    {
+      "id": "strategy",
+      "name": "回放策略",
+      "responsibility": "回放策略",
+      "owned_facts": "路由器静态资格、老化期限和未知组行为",
+      "consumers": [
+        "clock",
+        "forward"
+      ],
+      "paths": [
+        "snoopgauge/policy.py"
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "离散位置回放",
+      "responsibility": "离散位置回放",
+      "owned_facts": "同刻运行顺序和已处理事件日志",
+      "consumers": [
+        "application",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/replay.py",
+        "snoopgauge/journal.py"
+      ]
+    },
+    {
+      "id": "link",
+      "name": "实际链路",
+      "responsibility": "实际链路",
+      "owned_facts": "端口链路代次及触发事件",
+      "consumers": [
+        "clock",
+        "forward",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/links.py"
+      ]
+    },
+    {
+      "id": "listeners",
+      "name": "监听表",
+      "responsibility": "监听表",
+      "owned_facts": "按 VLAN、组、端口存储的期限、报告和离开来源",
+      "consumers": [
+        "clock",
+        "forward",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/members.py"
+      ]
+    },
+    {
+      "id": "routers",
+      "name": "路由器端口表",
+      "responsibility": "路由器端口表",
+      "owned_facts": "VLAN 内动态发现、查询来源和静态资格",
+      "consumers": [
+        "clock",
+        "forward",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/routers.py"
+      ]
+    },
+    {
+      "id": "forward",
+      "name": "逐包出口裁决",
+      "responsibility": "逐包出口裁决",
+      "owned_facts": "端口资格、出口集合和可解释来源",
+      "consumers": [
+        "application",
+        "mirror",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/forwarding.py"
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": "镜像证据",
+      "responsibility": "镜像证据",
+      "owned_facts": "覆盖区间、目击与预测判定",
+      "consumers": [
+        "application",
+        "readouts"
+      ],
+      "paths": [
+        "snoopgauge/coverage.py",
+        "snoopgauge/sightings.py",
+        "snoopgauge/verdict.py"
+      ]
+    },
+    {
+      "id": "readouts",
+      "name": "差异、期末快照及计数",
+      "responsibility": "差异、期末快照及计数",
+      "owned_facts": "双策略差异、输出字节和窗口末态",
+      "consumers": [
+        "application",
+        "workspace"
+      ],
+      "paths": [
+        "snoopgauge/delta.py",
+        "snoopgauge/metrics.py",
+        "snoopgauge/snapshot.py"
+      ]
+    },
+    {
+      "id": "application",
+      "name": "录制用例调度",
+      "responsibility": "录制用例调度",
+      "owned_facts": "合一输入、同录制的两策略回放结果",
+      "consumers": [
+        "gateway",
+        "receipt"
+      ],
+      "paths": [
+        "snoopgauge/workbench.py"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "可复算凭据",
+      "responsibility": "可复算凭据",
+      "owned_facts": "模式版本、规范输入、输出及整体摘要",
+      "consumers": [
+        "gateway",
+        "workspace"
+      ],
+      "paths": [
+        "snoopgauge/receipt.py",
+        "snoopgauge/codec.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "normalize",
+      "name": "录制规范化",
+      "entry": "/api/normalize",
+      "success": "倒序录制得到同一规范输入",
+      "failure": "位置撞期在第一步被接受",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "application"
+      ],
+      "steps": [
+        "同 ID 或同位置冲突整体拒绝",
+        "倒序录制得到同一规范输入"
+      ],
+      "verification": "python3 -m snoopgauge --check=normalize"
+    },
+    {
+      "id": "ordering",
+      "name": "同刻位置回放",
+      "entry": "/api/study",
+      "success": "b-deadline 无出口，b-after 恢复两个",
+      "failure": "同一刻度的两份数据报被混为同一状态",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "clock",
+        "listeners",
+        "routers",
+        "forward"
+      ],
+      "steps": [
+        "失效在首事件前发生，后续动作按 seq 生效",
+        "b-deadline 无出口，b-after 恢复两个"
+      ],
+      "verification": "python3 -m snoopgauge --check=ordering"
+    },
+    {
+      "id": "withdraw",
+      "name": "监听离开等待",
+      "entry": "/api/study",
+      "success": "p-wait 中两策略的 desk 有不同期限",
+      "failure": "后到的离开覆盖更早期限",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "listeners",
+        "strategy",
+        "forward"
+      ],
+      "steps": [
+        "重复离开不延长，后续报告撤销等待",
+        "p-wait 中两策略的 desk 有不同期限"
+      ],
+      "verification": "python3 -m snoopgauge --check=withdraw"
+    },
+    {
+      "id": "deadline",
+      "name": "表项到期",
+      "entry": "/api/study",
+      "success": "b-deadline 记录三条分 VLAN 的过期事实",
+      "failure": "错误刷新复活已经到期的资格",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "listeners",
+        "routers"
+      ],
+      "steps": [
+        "成员和动态路由到期在当刻第一条事件前可见",
+        "b-deadline 记录三条分 VLAN 的过期事实"
+      ],
+      "verification": "python3 -m snoopgauge --check=deadline"
+    },
+    {
+      "id": "routers",
+      "name": "路由器端口发现",
+      "entry": "/api/study",
+      "success": "p-expired 两策略的 route 不同，aux 静态仍有效",
+      "failure": "动态到期错误移除静态出口",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "routers",
+        "strategy",
+        "forward"
+      ],
+      "steps": [
+        "静态路由资格与动态期限互不替代",
+        "p-expired 两策略的 route 不同，aux 静态仍有效"
+      ],
+      "verification": "python3 -m snoopgauge --check=routers"
+    },
+    {
+      "id": "links",
+      "name": "断开再恢复",
+      "entry": "/api/study",
+      "success": "p-restored 的 leaf 代次为 2 且无监听",
+      "failure": "断开期间报告污染重连后的转发表",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "link",
+        "listeners",
+        "routers",
+        "forward"
+      ],
+      "steps": [
+        "链路断开清除跨 VLAN 动态资格，恢复只同步静态事实",
+        "p-restored 的 leaf 代次为 2 且无监听"
+      ],
+      "verification": "python3 -m snoopgauge --check=links"
+    },
+    {
+      "id": "vlan",
+      "name": "同组 VLAN 隔离",
+      "entry": "/api/study",
+      "success": "p-lab 交付 aux 和 lab，leaf 维持其他 VLAN 原因",
+      "failure": "共享端口将一条 VLAN 的资格泄漏到另一条",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "routers",
+        "forward"
+      ],
+      "steps": [
+        "同 IP 组在两 VLAN 的监听与路由证据各自有效",
+        "p-lab 交付 aux 和 lab，leaf 维持其他 VLAN 原因"
+      ],
+      "verification": "python3 -m snoopgauge --check=vlan"
+    },
+    {
+      "id": "forwarding",
+      "name": "分组裁决",
+      "entry": "/api/study",
+      "success": "p-local 两侧相同而 p-unknown 分叉",
+      "failure": "把未登记组策略误用于本地组",
+      "module_ids": [
+        "gateway",
+        "strategy",
+        "clock",
+        "forward"
+      ],
+      "steps": [
+        "未知组策略不能覆盖本地组和已登记组的逻辑",
+        "p-local 两侧相同而 p-unknown 分叉"
+      ],
+      "verification": "python3 -m snoopgauge --check=forwarding"
+    },
+    {
+      "id": "ingress",
+      "name": "断开入口裁决",
+      "entry": "/api/study",
+      "success": "b-down-source 没有出口且给出入口原因",
+      "failure": "转发已录制但不具备接入资格的包",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "link",
+        "forward"
+      ],
+      "steps": [
+        "不活动入口不会产生出口，即使其他端口仍资格有效",
+        "b-down-source 没有出口且给出入口原因"
+      ],
+      "verification": "python3 -m snoopgauge --check=ingress"
+    },
+    {
+      "id": "observation",
+      "name": "镜像判定",
+      "entry": "/api/study",
+      "success": "p-wait 的 leaf 命中两窗，p-end 的 desk 未覆盖",
+      "failure": "未覆盖错误升级为漏投",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "application",
+        "mirror",
+        "forward"
+      ],
+      "steps": [
+        "覆盖为空代表未知，相交覆盖只确立二元事实",
+        "p-wait 的 leaf 命中两窗，p-end 的 desk 未覆盖"
+      ],
+      "verification": "python3 -m snoopgauge --check=observation"
+    },
+    {
+      "id": "totals",
+      "name": "端口副本计量",
+      "entry": "/api/study",
+      "success": "VLAN 110 的 aux 共有九份并保持独立字节量",
+      "failure": "把单包字节当成所有出口相加后的总数",
+      "module_ids": [
+        "gateway",
+        "forward",
+        "readouts",
+        "mirror"
+      ],
+      "steps": [
+        "每端口副本字节单独汇总，镜像不改变预测",
+        "VLAN 110 的 aux 共有九份并保持独立字节量"
+      ],
+      "verification": "python3 -m snoopgauge --check=totals"
+    },
+    {
+      "id": "comparison",
+      "name": "出口差异",
+      "entry": "/api/study",
+      "success": "p-unknown 有变化，p-local 没有",
+      "failure": "把理由变化误计为新增或丢失端口",
+      "module_ids": [
+        "gateway",
+        "strategy",
+        "application",
+        "forward",
+        "readouts"
+      ],
+      "steps": [
+        "同一输入下，差异视图只列实际出口集合变化",
+        "p-unknown 有变化，p-local 没有"
+      ],
+      "verification": "python3 -m snoopgauge --check=comparison"
+    },
+    {
+      "id": "closing",
+      "name": "窗口末态",
+      "entry": "/api/study",
+      "success": "b-tail 到第 10 刻度过期，末态动态路由为空",
+      "failure": "把最后包的状态误当成录制末态",
+      "module_ids": [
+        "gateway",
+        "clock",
+        "listeners",
+        "routers",
+        "readouts"
+      ],
+      "steps": [
+        "最后事件与覆盖尾部之间的期限变化可见",
+        "b-tail 到第 10 刻度过期，末态动态路由为空"
+      ],
+      "verification": "python3 -m snoopgauge --check=closing"
+    },
+    {
+      "id": "receipt",
+      "name": "导出和复读凭据",
+      "entry": "/api/receipt、/api/verify",
+      "success": "原始凭据通过，修改策略后被拒绝",
+      "failure": "仅验证输入摘要错过结果不一致",
+      "module_ids": [
+        "gateway",
+        "application",
+        "forward",
+        "receipt"
+      ],
+      "steps": [
+        "规则版本、规范输入与重算摘要须相符",
+        "原始凭据通过，修改策略后被拒绝"
+      ],
+      "verification": "python3 -m snoopgauge --check=receipt"
+    },
+    {
+      "id": "incident",
+      "name": "恢复窗口镜像复核",
+      "entry": "/api/study",
+      "success": "i-during 的 leaf 未覆盖，i-after 已确认",
+      "failure": "用捕获缺口重写发生时刻",
+      "module_ids": [
+        "gateway",
+        "application",
+        "clock",
+        "mirror",
+        "readouts"
+      ],
+      "steps": [
+        "实际观察、策略预测和未知覆盖分别表达",
+        "i-during 的 leaf 未覆盖，i-after 已确认"
+      ],
+      "verification": "python3 -m snoopgauge --check=incident"
+    },
+    {
+      "id": "web",
+      "name": "浏览器回放",
+      "entry": "浏览器工作台",
+      "success": "浏览器查看数据报、控制、策略差异和末态",
+      "failure": "视图在切换后仍显示旧录制的端口证据",
+      "module_ids": [
+        "workspace",
+        "gateway",
+        "application",
+        "readouts",
+        "mirror"
+      ],
+      "steps": [
+        "VLAN 和策略选择决定可见序列，数据报可回查端口原因",
+        "浏览器查看数据报、控制、策略差异和末态"
+      ],
+      "verification": "python3 -m snoopgauge --check=web"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "time_semantics",
+      "state_machine",
+      "resource_lifecycle",
+      "lineage",
+      "recovery_rollback",
+      "policy_rules",
+      "capacity",
+      "snapshot_consistency",
+      "versioning_audit",
+      "error_propagation"
+    ]
+  }
+}
