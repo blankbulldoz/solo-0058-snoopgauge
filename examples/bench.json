@@ -1,7 +1,7 @@
 {
   "recording": {
     "title": "青砾楼 · 双 VLAN 镜像录制",
-    "ticks": 15,
+    "ticks": 20,
     "ports": [
       {
         "id": "inject",
@@ -252,6 +252,88 @@
         "octets": 164
       },
       {
+        "id": "p-shadow-live",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "route",
+        "vlan": 110,
+        "group": "232.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "l-alias2",
+        "tick": 10,
+        "seq": 0,
+        "kind": "withdraw",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.132.10.9"
+      },
+      {
+        "id": "r-desk-alias",
+        "tick": 10,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.132.10.9"
+      },
+      {
+        "id": "p-shadow-gone",
+        "tick": 10,
+        "seq": 2,
+        "kind": "frame",
+        "port": "route",
+        "vlan": 110,
+        "group": "232.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "p-dedup",
+        "tick": 11,
+        "seq": 0,
+        "kind": "frame",
+        "port": "route",
+        "vlan": 110,
+        "group": "239.132.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "r-220-alias",
+        "tick": 11,
+        "seq": 1,
+        "kind": "report",
+        "port": "lab",
+        "vlan": 220,
+        "group": "239.132.10.9"
+      },
+      {
+        "id": "p-shadow220",
+        "tick": 11,
+        "seq": 2,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.132.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "p-lab220",
+        "tick": 11,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
         "id": "p-end",
         "tick": 12,
         "seq": 0,
@@ -290,7 +372,7 @@
         "vlan": 110,
         "port": "desk",
         "start": 2,
-        "end": 9
+        "end": 12
       },
       {
         "id": "tap-leaf-a",
@@ -304,21 +386,28 @@
         "vlan": 110,
         "port": "leaf",
         "start": 4,
-        "end": 13
+        "end": 12
       },
       {
         "id": "tap-route",
         "vlan": 110,
         "port": "route",
         "start": 2,
-        "end": 7
+        "end": 12
       },
       {
         "id": "tap-lab",
         "vlan": 220,
         "port": "lab",
         "start": 1,
-        "end": 3
+        "end": 12
+      },
+      {
+        "id": "tap-aux-220",
+        "vlan": 220,
+        "port": "aux",
+        "start": 10,
+        "end": 12
       }
     ],
     "seen": [
@@ -369,6 +458,34 @@
       {
         "frame": "p-local",
         "port": "leaf"
+      },
+      {
+        "frame": "p-shadow-live",
+        "port": "desk"
+      },
+      {
+        "frame": "p-shadow-live",
+        "port": "leaf"
+      },
+      {
+        "frame": "p-shadow-gone",
+        "port": "desk"
+      },
+      {
+        "frame": "p-dedup",
+        "port": "desk"
+      },
+      {
+        "frame": "p-shadow220",
+        "port": "aux"
+      },
+      {
+        "frame": "p-shadow220",
+        "port": "lab"
+      },
+      {
+        "frame": "p-lab220",
+        "port": "lab"
       }
     ]
   }

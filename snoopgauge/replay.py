@@ -1,4 +1,5 @@
 from .forwarding import decide
+from .hardware import decide_mac
 from .journal import make_step, retirement
 from .links import Link
 from .members import MemberTable
@@ -6,9 +7,10 @@ from .routers import RouterTable
 
 
 class Replay:
-    def __init__(self, recording, policy):
+    def __init__(self, recording, policy, match='group'):
         self.recording = recording
         self.policy = policy
+        self.match = match
         self.links = {port: Link(up) for port, up in recording.topology.initial_links.items()}
         self.members = MemberTable()
         self.routers = RouterTable()
@@ -40,7 +42,8 @@ class Replay:
                                           'link-down', at=event.tick, trigger=event.id))
             return event.kind
         if event.kind == 'frame':
-            result = decide(event, self.recording.topology, self.links, self.members, self.routers, self.policy)
+            adjudicate = decide_mac if self.match == 'mac' else decide
+            result = adjudicate(event, self.recording.topology, self.links, self.members, self.routers, self.policy)
             self.frames[event.id] = result
             return result['mode']
         if not link.up:

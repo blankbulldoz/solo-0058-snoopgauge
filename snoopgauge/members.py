@@ -44,3 +44,7 @@ class MemberTable:
 
     def for_group(self, vlan, group):
         return {p: entry for (vid, addr, p), entry in self.entries.items() if (vid, addr) == (vlan, group)}
+
+    def lane_entries(self, vlan):
+        """同一 VLAN 内仍登记的监听表项，供按组播目的 MAC 折叠硬件出口。"""
+        return [(addr, port, entry) for (vid, addr, port), entry in self.entries.items() if vid == vlan]

@@ -30,3 +30,10 @@ def source_address(value):
 
 def is_link_local(group):
     return IPv4Address(group) in LINK_LOCAL
+
+
+def multicast_mac(group):
+    """RFC 1112 §6.4：IPv4 组播低 23 位映射到 01:00:5e:00:00:00 后的组播 MAC。"""
+    low = int(IPv4Address(group)) & 0x007FFFFF
+    octets = (0x01005E000000 | low).to_bytes(6, 'big')
+    return ':'.join(f'{octet:02x}' for octet in octets)

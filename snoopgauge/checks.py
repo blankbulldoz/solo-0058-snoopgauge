@@ -108,15 +108,51 @@ def exercise(name, call):
         assert '超出' in call('/api/study', document, 422)['error']
     elif name == 'totals':
         value = left['totals']
-        assert value['frames'] == 10 and sum(value['evidence'].values()) == 60
+        assert value['frames'] == 15 and sum(value['evidence'].values()) == 90
         aux = next(row for row in value['usage'] if (row['vlan'], row['port']) == (110, 'aux'))
-        assert aux['copies'] == 9 and aux['octets'] == 9 * 164
+        assert aux['copies'] == 12 and aux['octets'] == 12 * 164
     elif name == 'comparison':
         change = next(row for row in study['changes'] if row['frame'] == 'p-unknown')
         assert change['left'] == ['aux'] and change['right'] == ['aux', 'desk', 'leaf', 'route']
         assert 'p-local' not in {row['frame'] for row in study['changes']}
         document['right'] = document['left']
         assert not call('/api/study', document)['changes']
+    elif name == 'hardware':
+        hardware = study['hardware']
+        left_hw, right_hw = hardware['left'], hardware['right']
+        # 同 MAC 未登记组命中已有别名条目；完全未命中仍走未知组策略
+        assert study['left']['frames']['p-unknown']['mode'] == 'unknown-routers'
+        assert left_hw['frames']['p-unknown']['mode'] == 'unknown-routers'
+        assert left_hw['frames']['p-shadow-live']['mode'] == 'hardware-registered'
+        # 本地控制组不受硬件条目接管
+        local = left_hw['frames']['p-local']
+        assert local['mode'] == 'link-local' and local['egress'] == study['left']['frames']['p-local']['egress']
+        # 别名条目让未登记组在到期前多发，到期后随登记一起减少
+        live = next(c for c in left_hw['changes'] if c['frame'] == 'p-shadow-live')
+        assert live['group_egress'] == ['aux'] and live['mac_egress'] == ['aux', 'desk', 'inject']
+        gone = next(c for c in left_hw['changes'] if c['frame'] == 'p-shadow-gone')
+        assert gone['group_egress'] == ['aux'] and gone['mac_egress'] == ['aux', 'desk']
+        # 同端口对两个折叠组都有监听时，硬件条目仍只保留一份
+        dedup = left_hw['frames']['p-dedup']
+        desk = next(row for row in dedup['ports'] if row['port'] == 'desk')
+        assert desk['forward'] and {s['group'] for s in desk['mac_sources']} == {
+            '239.4.10.9', '239.132.10.9'} and dedup['egress'].count('desk') == 1
+        # 碰撞但出口不变的数据报不出现在差异里，只保留在折叠报告中
+        assert 'p-live' not in {c['frame'] for c in left_hw['changes']}
+        folded = next(row for row in left_hw['folding'] if row['mac'] == '01:00:5e:04:0a:09')
+        assert folded['vlan'] == 110 and set(folded['groups']) == {'239.132.10.9', '239.4.10.9'}
+        collision = next(item for item in folded['frames'] if item['frame'] == 'p-live')
+        assert collision['changed'] is False
+        # VLAN 隔离：另一 VLAN 的同 MAC 登记不泄漏，110 的监听不会出现在 220 出口
+        shadow220 = right_hw['frames']['p-shadow220']
+        assert shadow220['vlan'] == 220 and shadow220['egress'] == ['lab']
+        assert left_hw['frames']['p-shadow220']['egress'] == ['lab']
+        assert all(p['port'] not in ('desk', 'leaf', 'route') for p in shadow220['ports'] if p['forward'])
+        # 按 VLAN 分记新增/减少，避免净差抵消
+        lane = {row['vlan']: row for row in right_hw['lane_gross']}
+        assert lane[220]['added_copies'] == 0 and lane[220]['removed_copies'] == 2
+        assert lane[220]['removed_octets'] == 2 * 164
+        assert lane[110]['added_copies'] == 2 and lane[110]['removed_copies'] == 4
     elif name == 'closing':
         end = left['closing']
         assert end['tick'] == 11 and end['listeners'] == [] and end['routers'] == []
@@ -130,6 +166,6 @@ def exercise(name, call):
     elif name == 'web':
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')
-        assert len(study['left']['frames']) == 10
+        assert len(study['left']['frames']) == 15
     else:
         raise SystemExit(f'未知检查 {name}')
