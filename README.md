@@ -31,3 +31,23 @@ python3 -m snoopgauge --check=ordering
 python3 -m snoopgauge --check=observation
 python3 -m snoopgauge --check=receipt
 ```
+
+## 同刻换序回归族（ordering_lab）
+
+上线前排查“被末态掩盖”的同刻回归：从 `examples/boundary.json` 派生跨两个 VLAN
+（物理口 `desk` 同时在 110/220）的碰撞录制族，固定刻度前状态与 tick 4 同刻
+事件集合（报告、查询×2、断开、恢复、两个 VLAN 各一份数据报），枚举录制规则
+允许的全部 `7! = 5040` 个合法 `seq` 顺序，经临时回环 HTTP 服务的 `/api/study`
+入口，用不依赖服务实现的独立规则预言机逐包/逐端口/逐清退行核对，并内置
+“末态相同、中途读数不同”代表对与无事件间隔的真实到期刻度（deadline=4）/
+日志挂载刻度（step.tick=7）断言。
+
+```bash
+python3 -m ordering_lab
+```
+
+约 10 秒跑完，退出码 0/1/2；失败时输出具体事件顺序、报文、端口或表项，并写
+`ordering_lab/out/failure.json`。完整推导（哪些出口与清退原因随序变化、哪些
+恒定、72 个行为等价类、变异定位验证）见 `ordering_lab/ORDERING_ANALYSIS.md`。
+派生录制在 `ordering_lab/recordings/`，可用 `python3 -m ordering_lab.build_recordings`
+重新生成。
