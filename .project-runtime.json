@@ -78,6 +78,10 @@
     {
       "workflow_id": "web",
       "command": "python3 -m snoopgauge --check=web"
+    },
+    {
+      "workflow_id": "handoff",
+      "command": "python3 -m snoopgauge --check=handoff"
     }
   ]
 }

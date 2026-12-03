@@ -3,7 +3,7 @@ from pathlib import Path
 from .codec import decode
 
 EXAMPLES = Path(__file__).resolve().parents[1] / 'examples'
-AVAILABLE = {'bench', 'boundary', 'incident'}
+AVAILABLE = {'bench', 'boundary', 'incident', 'handoff'}
 
 
 def sample(key):

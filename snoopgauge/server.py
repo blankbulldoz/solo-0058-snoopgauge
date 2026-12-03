@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 
 from .codec import decode, encode
 from .fields import InputError
+from .handoff import analyze_document
 from .receipt import seal, verify
 from .samples import AVAILABLE, sample
 from .workbench import load_workbench
@@ -15,9 +16,11 @@ ACTIONS = {
     '/api/study': lambda payload: load_workbench(payload).study(),
     '/api/receipt': lambda payload: seal(load_workbench(payload)),
     '/api/verify': verify,
+    '/api/handoff': analyze_document,
 }
 MIMES = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html'}
 ASSETS = {'/': WEB / 'index.html'} | {f'/assets/{p.name}': p for p in WEB.iterdir() if p.suffix in ('.js', '.css')}
+PAGES = {'/handoff': WEB / 'handoff.html', '/handoff.html': WEB / 'handoff.html'}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -38,6 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         if path in ASSETS:
             file = ASSETS[path]
             self.reply(200, file.read_bytes(), MIMES[file.suffix])
+        elif path in PAGES:
+            file = PAGES[path]
+            self.reply(200, file.read_bytes(), MIMES['.html'])
         elif path.startswith('/api/sample/') and path.removeprefix('/api/sample/') in AVAILABLE:
             self.json(200, sample(path.removeprefix('/api/sample/')))
         else:

@@ -190,6 +190,25 @@
         "snoopgauge/receipt.py",
         "snoopgauge/codec.py"
       ]
+    },
+    {
+      "id": "handoff",
+      "name": "双录上联交接核对",
+      "responsibility": "两份录制的时间对齐、偏移枚举、一对一配对与四类交接裁决",
+      "owned_facts": "上联端口方向、VLAN 重标对应、固定偏移区间、单跳延时、采全时段、配对与结论一致性",
+      "consumers": [
+        "gateway",
+        "workspace",
+        "application"
+      ],
+      "paths": [
+        "snoopgauge/handoff.py",
+        "snoopgauge/server.py",
+        "snoopgauge/web/handoff.html",
+        "snoopgauge/web/handoff.js",
+        "snoopgauge/web/handoff.css",
+        "examples/handoff.json"
+      ]
     }
   ],
   "workflows": [
@@ -490,6 +509,29 @@
         "浏览器查看数据报、控制、策略差异和末态"
       ],
       "verification": "python3 -m snoopgauge --check=web"
+    },
+    {
+      "id": "handoff",
+      "name": "双录交接核对",
+      "entry": "/api/handoff",
+      "success": "重复副本换配而结论不变，偏移翻转与覆盖边界分别落入存疑，四类裁决可回查两边证据",
+      "failure": "把同键副本重复认领、把覆盖缺口当未交接、或跨偏移结论不一致仍下确定结论",
+      "module_ids": [
+        "handoff",
+        "ingest",
+        "strategy",
+        "clock",
+        "forward",
+        "mirror",
+        "gateway",
+        "workspace"
+      ],
+      "steps": [
+        "逐整数偏移构造身份键加延时候选边并求最大基数一对一匹配",
+        "跨偏移汇总四类结论并保留双侧事件与端口证据引用",
+        "examples/handoff.json 演示重标、边界与重复报文两种一致性情形"
+      ],
+      "verification": "python3 -m snoopgauge --check=handoff"
     }
   ],
   "complexity": {

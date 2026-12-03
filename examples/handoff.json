@@ -1,0 +1,639 @@
+{
+  "title": "双录交接样例 · 青砾上游 ↔ 薄桁下游（重标 · 边界 · 重复报文）",
+  "upstream": {
+    "recording": {
+      "title": "青砾楼 · 上游汇聚录制（双塔交接样例）",
+      "ticks": 100,
+      "ports": [
+        {
+          "id": "src",
+          "up": true
+        },
+        {
+          "id": "u-uplink",
+          "up": true
+        },
+        {
+          "id": "u-desk",
+          "up": true
+        },
+        {
+          "id": "u-route",
+          "up": true
+        }
+      ],
+      "vlans": [
+        {
+          "id": 110,
+          "ports": [
+            "src",
+            "u-uplink",
+            "u-desk",
+            "u-route"
+          ]
+        },
+        {
+          "id": 120,
+          "ports": [
+            "src",
+            "u-uplink"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "u-q-route",
+          "tick": 0,
+          "seq": 0,
+          "kind": "query",
+          "port": "u-route",
+          "vlan": 110
+        },
+        {
+          "id": "u-r-g0-up",
+          "tick": 1,
+          "seq": 0,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 120,
+          "group": "239.20.0.1"
+        },
+        {
+          "id": "u-r-g1-up",
+          "tick": 1,
+          "seq": 1,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.1"
+        },
+        {
+          "id": "u-r-g2-up",
+          "tick": 1,
+          "seq": 2,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.2"
+        },
+        {
+          "id": "u-r-g3-up",
+          "tick": 1,
+          "seq": 3,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.3"
+        },
+        {
+          "id": "u-r-g4-up",
+          "tick": 1,
+          "seq": 4,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.4"
+        },
+        {
+          "id": "u-r-g5-up",
+          "tick": 1,
+          "seq": 5,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.5"
+        },
+        {
+          "id": "u-r-g1-desk",
+          "tick": 2,
+          "seq": 0,
+          "kind": "report",
+          "port": "u-desk",
+          "vlan": 110,
+          "group": "239.10.0.1"
+        },
+        {
+          "id": "u-r-g7-desk",
+          "tick": 2,
+          "seq": 1,
+          "kind": "report",
+          "port": "u-desk",
+          "vlan": 110,
+          "group": "239.10.0.7"
+        },
+        {
+          "id": "u-down-up",
+          "tick": 80,
+          "seq": 0,
+          "kind": "down",
+          "port": "u-uplink"
+        },
+        {
+          "id": "u-up-up",
+          "tick": 83,
+          "seq": 0,
+          "kind": "up",
+          "port": "u-uplink"
+        },
+        {
+          "id": "u-r-g9-up",
+          "tick": 84,
+          "seq": 0,
+          "kind": "report",
+          "port": "u-uplink",
+          "vlan": 110,
+          "group": "239.10.0.9"
+        },
+        {
+          "id": "u-g0",
+          "tick": 10,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 120,
+          "group": "239.20.0.1",
+          "source": "192.0.2.20",
+          "octets": 300
+        },
+        {
+          "id": "u-g1",
+          "tick": 12,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.1",
+          "source": "192.0.2.11",
+          "octets": 180
+        },
+        {
+          "id": "u-g2a",
+          "tick": 19,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.2",
+          "source": "192.0.2.12",
+          "octets": 220
+        },
+        {
+          "id": "u-g2b",
+          "tick": 21,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.2",
+          "source": "192.0.2.12",
+          "octets": 220
+        },
+        {
+          "id": "u-g3",
+          "tick": 40,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.3",
+          "source": "192.0.2.13",
+          "octets": 240
+        },
+        {
+          "id": "u-g4",
+          "tick": 55,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.4",
+          "source": "192.0.2.14",
+          "octets": 160
+        },
+        {
+          "id": "u-g7",
+          "tick": 62,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.7",
+          "source": "192.0.2.17",
+          "octets": 190
+        },
+        {
+          "id": "u-g5",
+          "tick": 70,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.5",
+          "source": "192.0.2.15",
+          "octets": 170
+        },
+        {
+          "id": "u-g8",
+          "tick": 81,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.8",
+          "source": "192.0.2.18",
+          "octets": 150
+        },
+        {
+          "id": "u-g9",
+          "tick": 86,
+          "seq": 0,
+          "kind": "frame",
+          "port": "src",
+          "vlan": 110,
+          "group": "239.10.0.9",
+          "source": "192.0.2.19",
+          "octets": 210
+        }
+      ]
+    },
+    "policy": {
+      "member_ttl": 200,
+      "router_ttl": 30,
+      "withdraw_wait": 2,
+      "unknown": "routers",
+      "pinned": [
+        {
+          "vlan": 110,
+          "port": "u-route"
+        }
+      ]
+    },
+    "observation": {
+      "windows": [
+        {
+          "id": "tap-uplink-110-a",
+          "vlan": 110,
+          "port": "u-uplink",
+          "start": 5,
+          "end": 75
+        },
+        {
+          "id": "tap-uplink-110-b",
+          "vlan": 110,
+          "port": "u-uplink",
+          "start": 78,
+          "end": 96
+        },
+        {
+          "id": "tap-uplink-120",
+          "vlan": 120,
+          "port": "u-uplink",
+          "start": 5,
+          "end": 20
+        },
+        {
+          "id": "tap-desk-110",
+          "vlan": 110,
+          "port": "u-desk",
+          "start": 0,
+          "end": 96
+        }
+      ],
+      "seen": [
+        {
+          "frame": "u-g0",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g1",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g1",
+          "port": "u-desk"
+        },
+        {
+          "frame": "u-g2a",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g2b",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g3",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g4",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g5",
+          "port": "u-uplink"
+        },
+        {
+          "frame": "u-g7",
+          "port": "u-desk"
+        },
+        {
+          "frame": "u-g9",
+          "port": "u-uplink"
+        }
+      ]
+    }
+  },
+  "downstream": {
+    "recording": {
+      "title": "薄桁楼 · 下联接入录制（双塔交接样例）",
+      "ticks": 100,
+      "ports": [
+        {
+          "id": "d-uplink",
+          "up": true
+        },
+        {
+          "id": "d-desk",
+          "up": true
+        },
+        {
+          "id": "d-lab",
+          "up": true
+        },
+        {
+          "id": "d-route",
+          "up": true
+        }
+      ],
+      "vlans": [
+        {
+          "id": 310,
+          "ports": [
+            "d-uplink",
+            "d-desk",
+            "d-lab",
+            "d-route"
+          ]
+        },
+        {
+          "id": 320,
+          "ports": [
+            "d-uplink",
+            "d-desk"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "d-q-route",
+          "tick": 0,
+          "seq": 0,
+          "kind": "query",
+          "port": "d-route",
+          "vlan": 310
+        },
+        {
+          "id": "d-r-g1-desk",
+          "tick": 2,
+          "seq": 0,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.1"
+        },
+        {
+          "id": "d-r-g2-desk",
+          "tick": 2,
+          "seq": 1,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.2"
+        },
+        {
+          "id": "d-r-g3-desk",
+          "tick": 2,
+          "seq": 2,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.3"
+        },
+        {
+          "id": "d-r-g4-desk",
+          "tick": 2,
+          "seq": 3,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.4"
+        },
+        {
+          "id": "d-r-g0-desk",
+          "tick": 2,
+          "seq": 4,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 320,
+          "group": "239.20.0.1"
+        },
+        {
+          "id": "d-r-g5-lab",
+          "tick": 3,
+          "seq": 0,
+          "kind": "report",
+          "port": "d-lab",
+          "vlan": 310,
+          "group": "239.10.0.5"
+        },
+        {
+          "id": "d-r-g7-desk",
+          "tick": 3,
+          "seq": 1,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.7"
+        },
+        {
+          "id": "d-r-g9-desk",
+          "tick": 5,
+          "seq": 0,
+          "kind": "report",
+          "port": "d-desk",
+          "vlan": 310,
+          "group": "239.10.0.9"
+        },
+        {
+          "id": "d-g0",
+          "tick": 13,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 320,
+          "group": "239.20.0.1",
+          "source": "192.0.2.20",
+          "octets": 300
+        },
+        {
+          "id": "d-g1",
+          "tick": 14,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.1",
+          "source": "192.0.2.11",
+          "octets": 180
+        },
+        {
+          "id": "d-g2a",
+          "tick": 21,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.2",
+          "source": "192.0.2.12",
+          "octets": 220
+        },
+        {
+          "id": "d-g2b",
+          "tick": 23,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.2",
+          "source": "192.0.2.12",
+          "octets": 220
+        },
+        {
+          "id": "d-g3",
+          "tick": 45,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.3",
+          "source": "192.0.2.13",
+          "octets": 240
+        },
+        {
+          "id": "d-g7",
+          "tick": 65,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.7",
+          "source": "192.0.2.17",
+          "octets": 190
+        },
+        {
+          "id": "d-g9",
+          "tick": 88,
+          "seq": 0,
+          "kind": "frame",
+          "port": "d-uplink",
+          "vlan": 310,
+          "group": "239.10.0.9",
+          "source": "192.0.2.19",
+          "octets": 210
+        }
+      ]
+    },
+    "policy": {
+      "member_ttl": 200,
+      "router_ttl": 30,
+      "withdraw_wait": 2,
+      "unknown": "routers",
+      "pinned": [
+        {
+          "vlan": 310,
+          "port": "d-route"
+        }
+      ]
+    },
+    "observation": {
+      "windows": [
+        {
+          "id": "tap-desk-310",
+          "vlan": 310,
+          "port": "d-desk",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "id": "tap-lab-310",
+          "vlan": 310,
+          "port": "d-lab",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "id": "tap-desk-320",
+          "vlan": 320,
+          "port": "d-desk",
+          "start": 10,
+          "end": 20
+        }
+      ],
+      "seen": [
+        {
+          "frame": "d-g0",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g1",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g2a",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g2b",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g3",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g7",
+          "port": "d-desk"
+        },
+        {
+          "frame": "d-g9",
+          "port": "d-desk"
+        }
+      ]
+    }
+  },
+  "alignment": {
+    "upstream_port": "u-uplink",
+    "downstream_port": "d-uplink",
+    "vlan_map": {
+      "110": 310,
+      "120": 320
+    },
+    "offset_range": [
+      -1,
+      1
+    ],
+    "max_delay": 4,
+    "capture_windows": [
+      {
+        "id": "cap-all-main",
+        "start": 8,
+        "end": 72
+      },
+      {
+        "id": "cap-all-tail",
+        "start": 78,
+        "end": 96
+      }
+    ]
+  }
+}

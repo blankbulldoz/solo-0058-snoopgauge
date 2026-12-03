@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听栅 · 双录上联交接核对</title>
+<link rel="stylesheet" href="/assets/layout.css">
+<link rel="stylesheet" href="/assets/workbench.css">
+<link rel="stylesheet" href="/assets/handoff.css">
+<script type="module" src="/assets/handoff.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>听栅</h1><p>双录 · 上联交接核对台</p></div></div>
+  <div class="toolbar">
+    <a class="tool-link" href="/">单录回放台</a>
+    <label for="sample">交接样例</label>
+    <select id="sample"><option value="handoff">双塔互联 · 重标 / 边界 / 重复报文</option></select>
+    <button id="edit">编辑 / 导入双录</button>
+    <button id="export-result" class="bright" disabled>导出核对结果</button>
+  </div>
+</header>
+<main>
+  <section class="mast-body" aria-labelledby="title">
+    <div><p class="caption">两份录制一起看 · 帧编号各自有效</p><h2 id="title">正在载入双录交接样例</h2><p id="context"></p></div>
+    <dl id="summary" class="totals"></dl>
+  </section>
+  <p id="status" role="status" class="status" hidden></p>
+
+  <section class="align-panel" aria-labelledby="align-title">
+    <div class="align-head">
+      <h3 id="align-title">对齐与判定参数</h3>
+      <p class="convention">时间约定：下游刻度 = 上游刻度 + 固定偏移 + 单跳延时（0 ≤ 延时 ≤ 上限）。偏移区间内每个整刻都会枚举，配对先取基数最大的一对一解释。</p>
+    </div>
+    <div class="align-grid">
+      <fieldset class="align-block">
+        <legend>上联方向与端口</legend>
+        <label>上游标出的上联出口 <select id="a-up-port"></select></label>
+        <label>下游标出的下联入口 <select id="a-down-port"></select></label>
+      </fieldset>
+      <fieldset class="align-block align-vlan">
+        <legend>VLAN 对应（重标）</legend>
+        <div id="vlan-rows" class="map-rows"></div>
+        <button type="button" id="add-vlan" class="mini">加一条对应</button>
+      </fieldset>
+      <fieldset class="align-block">
+        <legend>时钟偏移与单跳延时</legend>
+        <div class="num-row">
+          <label>偏移下限 <input id="off-lo" type="number" step="1"></label>
+          <label>偏移上限 <input id="off-hi" type="number" step="1"></label>
+        </div>
+        <label>可接受单跳延时上限（刻度） <input id="max-delay" type="number" min="0" step="1"></label>
+        <p class="hint">偏移为整刻、整段固定；区间跨度最多 2000 个偏移。</p>
+      </fieldset>
+      <fieldset class="align-block align-caps">
+        <legend>下游采全所有入口的时段（下游刻度，半开区间）</legend>
+        <div id="cap-rows" class="map-rows"></div>
+        <button type="button" id="add-cap" class="mini">加一个采全时段</button>
+      </fieldset>
+    </div>
+    <div class="align-actions">
+      <button id="run" class="bright">运行交接核对</button>
+      <span id="run-meta" class="run-meta"></span>
+    </div>
+  </section>
+
+  <section class="console cross-console" aria-label="双录交接核对">
+    <div class="traffic">
+      <div class="traffic-head">
+        <nav aria-label="核对视图">
+          <button data-tab="verdicts" aria-pressed="true">上游裁决</button>
+          <button data-tab="runs" aria-pressed="false">偏移轮次</button>
+          <button data-tab="downstream" aria-pressed="false">下游上联帧</button>
+        </nav>
+        <div class="filters" id="category-filters" hidden>
+          <label>结论 <select id="category"><option value="">全部</option></select></label>
+        </div>
+      </div>
+      <div id="cross-stream" class="table-scroll" tabindex="0" aria-label="交接明细"></div>
+    </div>
+    <aside id="cross-inspector" class="inspector" aria-label="两边事件与端口证据"></aside>
+  </section>
+</main>
+
+<dialog id="h-editor" aria-labelledby="h-editor-title">
+  <form id="h-editor-form">
+    <div class="editor-head"><h2 id="h-editor-title">双录交接记录（上游 + 下游 + 对齐参数）</h2><button id="close-editor" type="button" aria-label="关闭">×</button></div>
+    <label for="h-load">从交接 JSON 载入一对录制</label>
+    <input id="h-load" type="file" accept=".json,application/json">
+    <label for="h-document">交接记录 JSON</label>
+    <textarea id="h-document" spellcheck="false" required></textarea>
+    <p id="h-editor-status" role="status" class="status" hidden></p>
+    <div class="editor-actions"><button type="button" id="h-export-input">导出交接记录</button><button type="submit" id="h-apply" class="bright">运行核对</button></div>
+  </form>
+</dialog>
+</body>
+</html>

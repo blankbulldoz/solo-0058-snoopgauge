@@ -1,0 +1,71 @@
+/* 双录交接核对台样式（复用 layout.css 变量与 workbench.css 的表格/端口卡） */
+.tool-link{display:inline-block;text-decoration:none;font-size:13px;border:1px solid #465576;background:#202a45;color:#eff3ff;border-radius:5px;padding:.48rem .72rem}
+.tool-link:hover{border-color:#9eb1ff}
+
+.align-panel{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:15px 17px 13px;margin-bottom:14px}
+.align-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:11px}
+.align-head h3{font-size:15px;letter-spacing:.02em}
+.convention{font-size:12px;color:var(--sub);line-height:1.5;max-width:760px}
+.align-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.align-block{border:1px solid #e3e7f1;border-radius:6px;padding:10px 11px;min-width:0;margin:0}
+.align-block legend{font-size:12px;font-weight:700;color:var(--sub);padding:0 5px}
+.align-block label{display:block;font-size:12px;color:var(--sub);margin:7px 0 3px}
+.align-block select,.align-block input[type=number]{width:100%;padding:.34em .45em;font-size:13px}
+.num-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:11px;color:#8a93a8;line-height:1.5;margin-top:6px}
+.map-rows{display:grid;gap:6px;margin:4px 0 8px}
+.map-row{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 26px;gap:5px;align-items:center}
+.map-row .arrow{text-align:center;color:var(--accent);font-weight:700}
+.map-row select{width:100%;padding:.3em;font-size:12px}
+.icon-btn{padding:.2em 0 !important;font-size:14px;line-height:1}
+button.mini{font-size:12px;padding:.32rem .6rem}
+.align-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
+.run-meta{font-size:12px;color:var(--sub)}
+
+.cross-console{grid-template-columns:minmax(0,1.35fr) minmax(360px,.85fr);min-height:560px}
+.cross-console .table-scroll{max-height:640px}
+
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.supported{color:var(--green);background:#e4f2ec}
+.badge.not-found-covered{color:var(--red);background:#fbe7e9}
+.badge.upstream-not-uplinked{color:var(--amber);background:#f6ecd4}
+.badge.inconclusive{color:#5a4a9e;background:#eae7fb}
+.badge.neutral{color:#515d76;background:#e9edf5}
+
+.verdict-row td{vertical-align:middle}
+.verdict-row.selected td{background:var(--lite)}
+.cat-cell{white-space:normal;min-width:132px}
+.claim-cell{font-size:11.5px;color:var(--sub);line-height:1.5;white-space:normal;min-width:150px}
+.mono-pair{font-family:var(--mono);font-size:11.5px}
+.key-cell{white-space:normal;min-width:170px}
+.key-cell .key-main{font-family:var(--mono);font-size:11.5px}
+.key-cell .key-sub{color:#8a93a8;font-size:11px}
+
+.inspector h3 .badge{margin-left:8px;vertical-align:middle}
+.evidence-cols{display:grid;gap:10px}
+.evidence-side{border:1px solid #e0e4ee;border-radius:7px;background:var(--white);padding:10px 11px}
+.evidence-side h4{font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evidence-side .side-tag{font-size:10.5px;font-weight:700;color:#fff;background:var(--nav);border-radius:3px;padding:1px 6px;letter-spacing:.05em}
+.evidence-side .side-tag.down{background:#3a5a8c}
+.scenario-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 4px}
+.scenario-table th{color:var(--sub);text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid #e7eaf1}
+.scenario-table td{padding:4px 6px;border-bottom:1px solid #eef1f7;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scenario-table tr.chosen td{background:var(--lite)}
+.scenario-table .ok{color:var(--green);font-weight:700}
+.scenario-table .no{color:var(--red)}
+.scenario-table .wait{color:var(--amber)}
+.coverage-yes{color:var(--green)}
+.coverage-no{color:var(--red)}
+.mini-link{border:0;background:transparent;color:var(--accent);padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.mini-link:disabled{color:#8a93a8;text-decoration:none;cursor:default}
+.trace-note{font-size:12px;line-height:1.6;color:var(--sub);background:#f4f6fb;border-left:3px solid var(--accent);padding:8px 10px;border-radius:0 5px 5px 0;margin:8px 0}
+.trace-note.warn{border-left-color:var(--amber);background:#fbf5e6}
+.trace-note.bad{border-left-color:var(--red);background:#fdf0f1}
+.port.uplink-focus{outline:2px solid #5177ff;outline-offset:-1px}
+.section-title{font-size:13px;margin:14px 0 6px}
+.pair-line{font-size:12px;line-height:1.7}
+.filter-count{font-weight:700}
+dialog#h-editor{width:min(820px,calc(100% - 20px))}
+
+@media(max-width:1100px){.align-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cross-console{grid-template-columns:minmax(0,1fr)}.cross-console .inspector{border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:640px){.align-grid{grid-template-columns:minmax(0,1fr)}.align-head{display:block}.convention{margin-top:5px}}
