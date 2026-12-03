@@ -1,0 +1,263 @@
+{
+  "recording": {
+    "title": "叠窗楼 · 多采点副本判定",
+    "ticks": 11,
+    "ports": [
+      {
+        "id": "in",
+        "up": true
+      },
+      {
+        "id": "left",
+        "up": true
+      },
+      {
+        "id": "right",
+        "up": true
+      }
+    ],
+    "vlans": [
+      {
+        "id": 110,
+        "ports": [
+          "in",
+          "left",
+          "right"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "r-right",
+        "tick": 0,
+        "seq": 0,
+        "kind": "report",
+        "port": "right",
+        "vlan": 110,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "c-single",
+        "tick": 1,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-split",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-over",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-mid",
+        "tick": 4,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-zero",
+        "tick": 5,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-dark",
+        "tick": 6,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-legacy",
+        "tick": 8,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      },
+      {
+        "id": "c-new",
+        "tick": 9,
+        "seq": 0,
+        "kind": "frame",
+        "port": "in",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.10",
+        "octets": 80
+      }
+    ]
+  },
+  "left": {
+    "member_ttl": 20,
+    "router_ttl": 10,
+    "withdraw_wait": 3,
+    "unknown": "routers",
+    "pinned": []
+  },
+  "right": {
+    "member_ttl": 20,
+    "router_ttl": 10,
+    "withdraw_wait": 3,
+    "unknown": "routers",
+    "pinned": []
+  },
+  "observation": {
+    "windows": [
+      {
+        "id": "tap-right-a",
+        "vlan": 110,
+        "port": "right",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "id": "tap-right-b",
+        "vlan": 110,
+        "port": "right",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "id": "tap-left",
+        "vlan": 110,
+        "port": "left",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "id": "tap-right-legacy",
+        "vlan": 110,
+        "port": "right",
+        "start": 7,
+        "end": 11
+      }
+    ],
+    "seen": [
+      {
+        "frame": "c-single",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "s-a"
+      },
+      {
+        "frame": "c-single",
+        "port": "right",
+        "window": "tap-right-b",
+        "record": "s-b"
+      },
+      {
+        "frame": "c-single",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "s-a"
+      },
+      {
+        "frame": "c-split",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "p-a"
+      },
+      {
+        "frame": "c-split",
+        "port": "right",
+        "window": "tap-right-b",
+        "record": "p-b"
+      },
+      {
+        "frame": "c-over",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "o-1"
+      },
+      {
+        "frame": "c-over",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "o-2"
+      },
+      {
+        "frame": "c-mid",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "m-1"
+      },
+      {
+        "frame": "c-mid",
+        "port": "right",
+        "window": "tap-right-a",
+        "record": "m-2"
+      },
+      {
+        "frame": "c-mid",
+        "port": "right",
+        "window": "tap-right-b",
+        "record": "m-3"
+      },
+      {
+        "frame": "c-legacy",
+        "port": "right"
+      },
+      {
+        "frame": "c-new",
+        "port": "right",
+        "window": "tap-right-legacy",
+        "record": "n-1"
+      }
+    ],
+    "same": [
+      {
+        "frame": "c-single",
+        "port": "right",
+        "records": [
+          {
+            "window": "tap-right-a",
+            "record": "s-a"
+          },
+          {
+            "window": "tap-right-b",
+            "record": "s-b"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -11,6 +11,12 @@ export const behavior = {
 };
 export const evidence = {
   uncovered: '无镜像覆盖', confirmed: '已观察到', 'confirmed-absent': '确认未投递',
-  missing: '预计出口未见', unexpected: '观察到额外副本',
+  missing: '预计出口未见', unexpected: '观察到额外副本', duplicated: '确定多于预测',
+  ambiguous: '可能吻合也可能超出',
 };
+export const copies = {
+  match: '吻合预测', zero: '有覆盖且为零', under: '少于预测', over: '确定多于预测',
+  maybe: '可能吻合也可能超出', uncovered: '无覆盖',
+};
+export const copyDetail = row => row.min == null ? '覆盖未知' : `${row.min} 至 ${row.max} 份 · 预测 ${row.predicted}`;
 export const position = row => `${row.tick}.${row.seq}`;

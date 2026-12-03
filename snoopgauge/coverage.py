@@ -11,6 +11,10 @@ class TapWindow:
     start: int
     end: int
 
+    @property
+    def target(self):
+        return self.vlan, self.port
+
     def includes(self, tick):
         return self.start <= tick < self.end
 
@@ -23,8 +27,9 @@ class Coverage:
         self.windows = tuple(sorted(windows, key=lambda window: window.id))
         index = {}
         for win in self.windows:
-            index.setdefault((win.vlan, win.port), []).append(win)
+            index.setdefault(win.target, []).append(win)
         self.by_target = index
+        self.by_id = {win.id: win for win in self.windows}
 
     def covering(self, vlan, port, tick):
         return [win.id for win in self.by_target.get((vlan, port), ()) if win.includes(tick)]

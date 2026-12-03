@@ -41,6 +41,8 @@ def exercise(name, call):
     example = 'boundary' if name in ('ordering', 'deadline', 'closing', 'ingress') else 'bench'
     if name == 'incident':
         example = 'incident'
+    if name == 'copies':
+        example = 'copies'
     document = call('/api/sample/' + example)
     if name == 'normalize':
         original = call('/api/normalize', document)
@@ -102,7 +104,9 @@ def exercise(name, call):
         assert port(left, 'p-wait', 'desk')['evidence']['status'] == 'missing'
         assert port(left, 'p-restored', 'leaf')['evidence']['status'] == 'unexpected'
         evidence = port(left, 'p-wait', 'leaf')['evidence']
-        assert evidence == dict(status='confirmed', seen=True, windows=['tap-leaf-a', 'tap-leaf-b'])
+        assert evidence['status'] == 'confirmed' and evidence['seen'] is True
+        assert evidence['windows'] == ['tap-leaf-a', 'tap-leaf-b']
+        assert evidence['copies'] == dict(min=1, max=1, predicted=1, relation='match')
         assert port(left, 'p-end', 'desk')['evidence']['status'] == 'uncovered'
         document['observation']['seen'].append(dict(frame='p-end', port='desk'))
         assert '超出' in call('/api/study', document, 422)['error']
@@ -127,6 +131,31 @@ def exercise(name, call):
         assert port(left, 'i-after', 'leaf')['evidence']['status'] == 'confirmed'
         assert port(right, 'i-after', 'leaf')['evidence']['status'] == 'unexpected'
         assert port(left, 'i-clear', 'desk')['member']['report'] == 'i-rejoin'
+    elif name == 'copies':
+        assert port(left, 'c-single', 'right')['evidence']['copies'] == dict(min=1, max=1, predicted=1, relation='match')
+        assert port(left, 'c-single', 'right')['evidence']['same'][0]['records'] == [
+            dict(window='tap-right-a', record='s-a'), dict(window='tap-right-b', record='s-b')]
+        assert len(port(left, 'c-single', 'right')['evidence']['records']) == 2
+        split = port(left, 'c-split', 'right')['evidence']
+        assert split['status'] == 'ambiguous' and split['copies']['min'] == 1 and split['copies']['max'] == 2
+        assert port(left, 'c-over', 'right')['evidence']['status'] == 'duplicated'
+        mid = port(left, 'c-mid', 'right')['evidence']
+        assert mid['status'] == 'duplicated' and (mid['copies']['min'], mid['copies']['max']) == (2, 3)
+        assert left['frames']['c-mid']['copies']['relation'] == 'over'
+        assert left['frames']['c-zero']['copies'] == dict(min=0, max=0, predicted=1, relation='zero',
+                                                           covered=['left', 'right'], uncovered=[])
+        assert left['frames']['c-dark']['copies']['relation'] == 'uncovered'
+        assert left['frames']['c-legacy']['copies']['relation'] == 'maybe'
+        assert left['frames']['c-legacy']['copies']['uncovered'] == ['left']
+        assert left['totals']['copies']['maybe'] == 1 and left['totals']['observed'] == dict(min=8, max=10)
+        document['observation']['same'] = []
+        assert call('/api/study', document)['left']['frames']['c-single']['copies']['max'] == 2
+        document['observation']['same'].append(dict(frame='c-split', port='right', records=[
+            dict(window='tap-right-a', record='p-a'), dict(window='tap-right-b', record='p-b')]))
+        assert call('/api/study', document)['left']['frames']['c-split']['copies']['min'] == 1
+        document['observation']['same'] = [dict(frame='c-over', port='right', records=[
+            dict(window='tap-right-a', record='o-1'), dict(window='tap-right-a', record='o-2')])]
+        assert '同一采集点' in call('/api/study', document, 422)['error']
     elif name == 'web':
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')

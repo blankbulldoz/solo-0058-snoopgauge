@@ -473,6 +473,27 @@
       "verification": "python3 -m snoopgauge --check=incident"
     },
     {
+      "id": "copies",
+      "name": "多采点副本判定",
+      "entry": "/api/study",
+      "success": "单点重读只算一次，同点两份确定分开，跨点认出同一份才合并",
+      "failure": "把同一采集点重读的记录当成两份，或把未关联的跨点记录强行合并",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "application",
+        "mirror",
+        "forward",
+        "readouts"
+      ],
+      "steps": [
+        "采集点、原始记录与副本关联随逐包判定保留；同点记录一律独立，跨点须显式关联才合并",
+        "未关联时给出与原始记录相容的最小和最大副本数，两端都可解释",
+        "逐包与跨口汇总区分无覆盖、有覆盖且为零、确定多于预测和可能吻合也可能超出；无覆盖端口在汇总中保留"
+      ],
+      "verification": "python3 -m snoopgauge --check=copies"
+    },
+    {
       "id": "web",
       "name": "浏览器回放",
       "entry": "浏览器工作台",

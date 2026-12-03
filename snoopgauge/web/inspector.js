@@ -1,5 +1,24 @@
 import {el} from './dom.js';
-import {behavior, events, evidence, position} from './labels.js';
+import {behavior, copyDetail, copies as copyLabels, events, evidence, position} from './labels.js';
+
+function copyList(copies) {
+  const list = el('ul', undefined, 'note-list copies');
+  list.append(el('li', `副本 ${copyDetail(copies)} · ${copyLabels[copies.relation] ?? copies.relation}`));
+  return list;
+}
+
+function recordList(port) {
+  const item = port.evidence;
+  const list = el('ul', undefined, 'note-list');
+  for (const record of item.records) {
+    const where = record.window === undefined ? '未标采集点' : `${record.window}${record.record ? ` · 记录 ${record.record}` : ''}`;
+    list.append(el('li', `${where} · 端口 ${record.port}`));
+  }
+  for (const same of item.same) {
+    list.append(el('li', `同一份：${same.records.map(ref => `${ref.window}${ref.record ? `/${ref.record}` : ''}`).join(' ↔ ')}`, 'same'));
+  }
+  return list;
+}
 
 function portCard(port) {
   const card = el('section', undefined, 'port');
@@ -13,7 +32,8 @@ function portCard(port) {
   if (port.router?.static) facts.push('静态路由器端口');
   if (port.link.event) facts.push(`链路 ${port.link.event} · 代次 ${port.link.generation}`);
   if (port.evidence.windows.length) facts.push(`镜像 ${port.evidence.windows.join('、')}`);
-  card.append(el('p', facts.join(' / '), 'detail'));
+  card.append(el('p', facts.join(' / '), 'detail'), copyList(port.evidence.copies));
+  if (port.evidence.records.length || port.evidence.same.length) card.append(recordList(port));
   return card;
 }
 
@@ -46,6 +66,7 @@ export function inspect(study, state) {
     if (changed) part.append(el('p', changed.edits.map(edit => `${edit.port} ${edit.added ? '新增' : '移除'} · ${behavior[edit.left]} → ${behavior[edit.right]}`).join(' / '), 'detail'));
   }
   if (frame) {
+    part.append(el('p', `副本 ${copyDetail(frame.copies)} · ${copyLabels[frame.copies.relation] ?? frame.copies.relation} / 有覆盖 ${frame.copies.covered.join('、') || '∅'} · 无覆盖 ${frame.copies.uncovered.join('、') || '∅'}`, 'detail'));
     const ports = el('div', undefined, 'ports');
     ports.append(...frame.ports.map(portCard));
     part.append(ports);

@@ -76,6 +76,10 @@
       "command": "python3 -m snoopgauge --check=incident"
     },
     {
+      "workflow_id": "copies",
+      "command": "python3 -m snoopgauge --check=copies"
+    },
+    {
       "workflow_id": "web",
       "command": "python3 -m snoopgauge --check=web"
     }

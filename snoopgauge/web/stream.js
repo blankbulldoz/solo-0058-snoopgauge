@@ -1,5 +1,5 @@
 import {el, rowButton, table} from './dom.js';
-import {behavior, events, position} from './labels.js';
+import {behavior, copies as copyLabels, copyDetail, events, position} from './labels.js';
 
 const entries = (rows, state) => rows.filter(row => !state.lane || row.vlan === Number(state.lane) || row.vlan === undefined);
 const ordered = frames => Object.values(frames).sort((a, b) => a.tick - b.tick || a.seq - b.seq);
@@ -9,8 +9,9 @@ export function stream(study, state, choose) {
   const active = row => row.id === state.selected;
   const button = row => rowButton(row.id, () => choose(row.id), active(row));
   if (state.tab === 'frames') {
-    return table(['刻度.序号', '数据报', 'VLAN', '目的组', '出口数', '转发方式'], entries(ordered(run.frames), state).map(row => ({
-      selected: active(row), cells: [position(row), button(row), String(row.vlan), row.group, String(row.egress.length), behavior[row.mode]],
+    return table(['刻度.序号', '数据报', 'VLAN', '目的组', '出口数', '副本', '转发方式'], entries(ordered(run.frames), state).map(row => ({
+      selected: active(row), cells: [position(row), button(row), String(row.vlan), row.group, String(row.egress.length),
+        `${copyDetail(row.copies)} · ${copyLabels[row.copies.relation] ?? row.copies.relation}`, behavior[row.mode]],
     })));
   }
   if (state.tab === 'journal') {

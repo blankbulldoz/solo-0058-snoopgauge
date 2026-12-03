@@ -13,10 +13,12 @@ function render() {
   const totals = state.study[state.policy].totals;
   get('title').textContent = state.study.title;
   get('context').textContent = `刻度 0 至 ${recording.ticks - 1} · ${recording.vlans.length} 个 VLAN · ${recording.ports.length} 个端口`;
-  const differences = (totals.evidence.missing ?? 0) + (totals.evidence.unexpected ?? 0);
+  const differences = (totals.evidence.missing ?? 0) + (totals.evidence.unexpected ?? 0) + (totals.evidence.duplicated ?? 0);
   get('summary').replaceChildren(...[
     ['数据报', totals.frames], ['策略变更', state.study.changes.length], ['镜像不符', differences],
+    ['副本区间', `${totals.observed.min}–${totals.observed.max}`],
     ['无覆盖端口判定', totals.evidence.uncovered ?? 0],
+    ['可能超出', totals.relation.maybe ?? 0],
   ].map(([label, value]) => {
     const item = el('div');
     item.append(el('dt', label), el('dd', value));
