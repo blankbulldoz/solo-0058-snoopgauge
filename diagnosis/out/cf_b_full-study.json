@@ -1,0 +1,2491 @@
+{
+  "title": "雾梁楼 · 恢复窗口镜像摘录 [CF-B 两 VLAN 均立即补报（canonical）]",
+  "left": {
+    "frames": {
+      "i-steady": {
+        "id": "i-steady",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": {
+              "deadline": 9,
+              "report": "i-main-report",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-before"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": true,
+            "reason": "router",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": {
+              "static": false,
+              "discovered": {
+                "deadline": 3,
+                "query": "i-query",
+                "group": null
+              }
+            },
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-route"
+              ],
+              "seen": true
+            }
+          }
+        ],
+        "egress": [
+          "desk",
+          "route"
+        ]
+      },
+      "i-edge": {
+        "id": "i-edge",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": {
+              "deadline": 9,
+              "report": "i-main-report",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-before"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-route"
+              ],
+              "seen": false
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-during": {
+        "id": "i-during",
+        "tick": 4,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "unknown-flood",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": true,
+            "reason": "unknown-flood",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": false,
+            "reason": "port-down",
+            "link": {
+              "up": false,
+              "generation": 1,
+              "event": "i-down"
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": true,
+            "reason": "unknown-flood",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": true,
+            "reason": "unknown-flood",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-route"
+              ],
+              "seen": true
+            }
+          }
+        ],
+        "egress": [
+          "aux",
+          "leaf",
+          "route"
+        ]
+      },
+      "i-after": {
+        "id": "i-after",
+        "tick": 5,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 14,
+              "report": "cf-b-report-v110",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "unexpected",
+              "windows": [
+                "i-leaf-after"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-route"
+              ],
+              "seen": false
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-other": {
+        "id": "i-other",
+        "tick": 5,
+        "seq": 4,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 14,
+              "report": "cf-b-report-v220",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "unexpected",
+              "windows": [
+                "i-lab"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-vlan220": {
+        "id": "i-vlan220",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 16,
+              "report": "i-readmit",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-lab"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-clear": {
+        "id": "i-clear",
+        "tick": 8,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 17,
+              "report": "i-rejoin",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-after"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      }
+    },
+    "journal": [
+      {
+        "id": "i-query",
+        "tick": 0,
+        "seq": 0,
+        "kind": "query",
+        "port": "route",
+        "vlan": 110,
+        "effect": "router-learned",
+        "retired": []
+      },
+      {
+        "id": "i-main-report",
+        "tick": 0,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-other-report",
+        "tick": 0,
+        "seq": 2,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-steady",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-edge",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": [
+          {
+            "table": "router",
+            "cause": "timeout",
+            "vlan": 110,
+            "port": "route",
+            "deadline": 3,
+            "query": "i-query",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "i-down",
+        "tick": 4,
+        "seq": 0,
+        "kind": "down",
+        "port": "desk",
+        "effect": "down",
+        "retired": [
+          {
+            "table": "member",
+            "cause": "link-down",
+            "at": 4,
+            "trigger": "i-down",
+            "vlan": 110,
+            "group": "239.4.10.9",
+            "port": "desk",
+            "deadline": 9,
+            "report": "i-main-report",
+            "withdrawal": null,
+            "state": "listening"
+          },
+          {
+            "table": "member",
+            "cause": "link-down",
+            "at": 4,
+            "trigger": "i-down",
+            "vlan": 220,
+            "group": "239.4.10.9",
+            "port": "desk",
+            "deadline": 9,
+            "report": "i-other-report",
+            "withdrawal": null,
+            "state": "listening"
+          }
+        ]
+      },
+      {
+        "id": "i-during",
+        "tick": 4,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "unknown-flood",
+        "retired": []
+      },
+      {
+        "id": "i-up",
+        "tick": 5,
+        "seq": 0,
+        "kind": "up",
+        "port": "desk",
+        "effect": "up",
+        "retired": []
+      },
+      {
+        "id": "cf-b-report-v110",
+        "tick": 5,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "cf-b-report-v220",
+        "tick": 5,
+        "seq": 2,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-after",
+        "tick": 5,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-other",
+        "tick": 5,
+        "seq": 4,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-readmit",
+        "tick": 7,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "renewed",
+        "retired": []
+      },
+      {
+        "id": "i-vlan220",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-rejoin",
+        "tick": 8,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "renewed",
+        "retired": []
+      },
+      {
+        "id": "i-clear",
+        "tick": 8,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      }
+    ],
+    "closing": {
+      "tick": 12,
+      "retired": [],
+      "links": [
+        {
+          "port": "aux",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "desk",
+          "up": true,
+          "generation": 2,
+          "event": "i-up"
+        },
+        {
+          "port": "inject",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "lab",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "leaf",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "route",
+          "up": true,
+          "generation": 0,
+          "event": null
+        }
+      ],
+      "listeners": [
+        {
+          "vlan": 110,
+          "group": "239.4.10.9",
+          "port": "desk",
+          "deadline": 17,
+          "report": "i-rejoin",
+          "withdrawal": null,
+          "state": "listening"
+        },
+        {
+          "vlan": 220,
+          "group": "239.4.10.9",
+          "port": "desk",
+          "deadline": 16,
+          "report": "i-readmit",
+          "withdrawal": null,
+          "state": "listening"
+        }
+      ],
+      "routers": []
+    },
+    "totals": {
+      "frames": 7,
+      "evidence": {
+        "confirmed": 5,
+        "confirmed-absent": 7,
+        "uncovered": 28,
+        "unexpected": 2
+      },
+      "usage": [
+        {
+          "vlan": 110,
+          "port": "aux",
+          "copies": 1,
+          "octets": 164
+        },
+        {
+          "vlan": 110,
+          "port": "desk",
+          "copies": 4,
+          "octets": 656
+        },
+        {
+          "vlan": 110,
+          "port": "leaf",
+          "copies": 1,
+          "octets": 164
+        },
+        {
+          "vlan": 110,
+          "port": "route",
+          "copies": 2,
+          "octets": 328
+        },
+        {
+          "vlan": 220,
+          "port": "desk",
+          "copies": 2,
+          "octets": 328
+        }
+      ]
+    }
+  },
+  "right": {
+    "frames": {
+      "i-steady": {
+        "id": "i-steady",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": {
+              "deadline": 9,
+              "report": "i-main-report",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-before"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": true,
+            "reason": "router",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": {
+              "static": false,
+              "discovered": {
+                "deadline": 3,
+                "query": "i-query",
+                "group": null
+              }
+            },
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-route"
+              ],
+              "seen": true
+            }
+          }
+        ],
+        "egress": [
+          "desk",
+          "route"
+        ]
+      },
+      "i-edge": {
+        "id": "i-edge",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": {
+              "deadline": 9,
+              "report": "i-main-report",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-before"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-route"
+              ],
+              "seen": false
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-during": {
+        "id": "i-during",
+        "tick": 4,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "unknown-routers",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": false,
+            "reason": "port-down",
+            "link": {
+              "up": false,
+              "generation": 1,
+              "event": "i-down"
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "unexpected",
+              "windows": [
+                "i-route"
+              ],
+              "seen": true
+            }
+          }
+        ],
+        "egress": []
+      },
+      "i-after": {
+        "id": "i-after",
+        "tick": 5,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 14,
+              "report": "cf-b-report-v110",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "confirmed",
+              "windows": [
+                "i-desk"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "unexpected",
+              "windows": [
+                "i-leaf-after"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-route"
+              ],
+              "seen": false
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-other": {
+        "id": "i-other",
+        "tick": 5,
+        "seq": 4,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 14,
+              "report": "cf-b-report-v220",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "unexpected",
+              "windows": [
+                "i-lab"
+              ],
+              "seen": true
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-vlan220": {
+        "id": "i-vlan220",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 16,
+              "report": "i-readmit",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-lab"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      },
+      "i-clear": {
+        "id": "i-clear",
+        "tick": 8,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "mode": "registered",
+        "ports": [
+          {
+            "port": "aux",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "desk",
+            "forward": true,
+            "reason": "listener",
+            "link": {
+              "up": true,
+              "generation": 2,
+              "event": "i-up"
+            },
+            "member": {
+              "deadline": 17,
+              "report": "i-rejoin",
+              "withdrawal": null,
+              "state": "listening"
+            },
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "inject",
+            "forward": false,
+            "reason": "ingress",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "lab",
+            "forward": false,
+            "reason": "other-vlan",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          },
+          {
+            "port": "leaf",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "confirmed-absent",
+              "windows": [
+                "i-leaf-after"
+              ],
+              "seen": false
+            }
+          },
+          {
+            "port": "route",
+            "forward": false,
+            "reason": "pruned",
+            "link": {
+              "up": true,
+              "generation": 0,
+              "event": null
+            },
+            "member": null,
+            "router": null,
+            "evidence": {
+              "status": "uncovered",
+              "windows": [],
+              "seen": null
+            }
+          }
+        ],
+        "egress": [
+          "desk"
+        ]
+      }
+    },
+    "journal": [
+      {
+        "id": "i-query",
+        "tick": 0,
+        "seq": 0,
+        "kind": "query",
+        "port": "route",
+        "vlan": 110,
+        "effect": "router-learned",
+        "retired": []
+      },
+      {
+        "id": "i-main-report",
+        "tick": 0,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-other-report",
+        "tick": 0,
+        "seq": 2,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-steady",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-edge",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": [
+          {
+            "table": "router",
+            "cause": "timeout",
+            "vlan": 110,
+            "port": "route",
+            "deadline": 3,
+            "query": "i-query",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "i-down",
+        "tick": 4,
+        "seq": 0,
+        "kind": "down",
+        "port": "desk",
+        "effect": "down",
+        "retired": [
+          {
+            "table": "member",
+            "cause": "link-down",
+            "at": 4,
+            "trigger": "i-down",
+            "vlan": 110,
+            "group": "239.4.10.9",
+            "port": "desk",
+            "deadline": 9,
+            "report": "i-main-report",
+            "withdrawal": null,
+            "state": "listening"
+          },
+          {
+            "table": "member",
+            "cause": "link-down",
+            "at": 4,
+            "trigger": "i-down",
+            "vlan": 220,
+            "group": "239.4.10.9",
+            "port": "desk",
+            "deadline": 9,
+            "report": "i-other-report",
+            "withdrawal": null,
+            "state": "listening"
+          }
+        ]
+      },
+      {
+        "id": "i-during",
+        "tick": 4,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "unknown-routers",
+        "retired": []
+      },
+      {
+        "id": "i-up",
+        "tick": 5,
+        "seq": 0,
+        "kind": "up",
+        "port": "desk",
+        "effect": "up",
+        "retired": []
+      },
+      {
+        "id": "cf-b-report-v110",
+        "tick": 5,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "cf-b-report-v220",
+        "tick": 5,
+        "seq": 2,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "learned",
+        "retired": []
+      },
+      {
+        "id": "i-after",
+        "tick": 5,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-other",
+        "tick": 5,
+        "seq": 4,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-readmit",
+        "tick": 7,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "effect": "renewed",
+        "retired": []
+      },
+      {
+        "id": "i-vlan220",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      },
+      {
+        "id": "i-rejoin",
+        "tick": 8,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "effect": "renewed",
+        "retired": []
+      },
+      {
+        "id": "i-clear",
+        "tick": 8,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164,
+        "effect": "registered",
+        "retired": []
+      }
+    ],
+    "closing": {
+      "tick": 12,
+      "retired": [],
+      "links": [
+        {
+          "port": "aux",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "desk",
+          "up": true,
+          "generation": 2,
+          "event": "i-up"
+        },
+        {
+          "port": "inject",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "lab",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "leaf",
+          "up": true,
+          "generation": 0,
+          "event": null
+        },
+        {
+          "port": "route",
+          "up": true,
+          "generation": 0,
+          "event": null
+        }
+      ],
+      "listeners": [
+        {
+          "vlan": 110,
+          "group": "239.4.10.9",
+          "port": "desk",
+          "deadline": 17,
+          "report": "i-rejoin",
+          "withdrawal": null,
+          "state": "listening"
+        },
+        {
+          "vlan": 220,
+          "group": "239.4.10.9",
+          "port": "desk",
+          "deadline": 16,
+          "report": "i-readmit",
+          "withdrawal": null,
+          "state": "listening"
+        }
+      ],
+      "routers": []
+    },
+    "totals": {
+      "frames": 7,
+      "evidence": {
+        "confirmed": 4,
+        "confirmed-absent": 7,
+        "uncovered": 28,
+        "unexpected": 3
+      },
+      "usage": [
+        {
+          "vlan": 110,
+          "port": "desk",
+          "copies": 4,
+          "octets": 656
+        },
+        {
+          "vlan": 110,
+          "port": "route",
+          "copies": 1,
+          "octets": 164
+        },
+        {
+          "vlan": 220,
+          "port": "desk",
+          "copies": 2,
+          "octets": 328
+        }
+      ]
+    }
+  },
+  "changes": [
+    {
+      "frame": "i-during",
+      "tick": 4,
+      "seq": 1,
+      "vlan": 110,
+      "group": "239.4.10.9",
+      "left": [
+        "aux",
+        "leaf",
+        "route"
+      ],
+      "right": [],
+      "edits": [
+        {
+          "port": "aux",
+          "left": "unknown-flood",
+          "right": "pruned",
+          "added": false,
+          "evidence": "uncovered"
+        },
+        {
+          "port": "leaf",
+          "left": "unknown-flood",
+          "right": "pruned",
+          "added": false,
+          "evidence": "uncovered"
+        },
+        {
+          "port": "route",
+          "left": "unknown-flood",
+          "right": "pruned",
+          "added": false,
+          "evidence": "unexpected"
+        }
+      ]
+    }
+  ]
+}

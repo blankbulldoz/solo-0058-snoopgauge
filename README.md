@@ -31,3 +31,13 @@ python3 -m snoopgauge --check=ordering
 python3 -m snoopgauge --check=observation
 python3 -m snoopgauge --check=receipt
 ```
+
+## 交班诊断包（examples/incident.json）
+
+`diagnosis/HANDOFF.md` 是「雾梁楼 · 恢复窗口镜像摘录」断链复盘的可复核排查结论：最早资格变化（`route` 路由器资格在 t3 到期）、两套策略各自的首个镜像偏差（右策略 `i-during@route` 额外副本、左策略 `i-after@route` 预计却未见）、空窗后恢复证据的帧（`i-after@leaf`），以及两项怀疑的单条件对照复放（提前续查询 / 重连后立即补报）和下次加测 `aux@t4` 的判别决策表。
+
+```bash
+bash diagnosis/replay.sh          # 重新生成对照输入、对照报告、凭据并跑 21 项自检
+```
+
+对照输入在 `diagnosis/inputs/`，逐帧台账与矩阵在 `diagnosis/out/comparison.md`，凭据在 `diagnosis/out/receipts/`，均可经 `POST /api/study` 与 `POST /api/verify` 独立复算。

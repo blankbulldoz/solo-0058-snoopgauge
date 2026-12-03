@@ -1,0 +1,282 @@
+{
+  "recording": {
+    "title": "雾梁楼 · 恢复窗口镜像摘录 [CF-B 仅 VLAN220 立即补报]",
+    "ticks": 13,
+    "ports": [
+      {
+        "id": "inject",
+        "up": true
+      },
+      {
+        "id": "desk",
+        "up": true
+      },
+      {
+        "id": "leaf",
+        "up": true
+      },
+      {
+        "id": "route",
+        "up": true
+      },
+      {
+        "id": "aux",
+        "up": true
+      },
+      {
+        "id": "lab",
+        "up": true
+      }
+    ],
+    "vlans": [
+      {
+        "id": 110,
+        "ports": [
+          "inject",
+          "desk",
+          "leaf",
+          "route",
+          "aux"
+        ]
+      },
+      {
+        "id": 220,
+        "ports": [
+          "inject",
+          "desk",
+          "aux",
+          "lab"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "i-query",
+        "tick": 0,
+        "seq": 0,
+        "kind": "query",
+        "port": "route",
+        "vlan": 110
+      },
+      {
+        "id": "i-main-report",
+        "tick": 0,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "i-other-report",
+        "tick": 0,
+        "seq": 2,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "i-steady",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-edge",
+        "tick": 3,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-down",
+        "tick": 4,
+        "seq": 0,
+        "kind": "down",
+        "port": "desk"
+      },
+      {
+        "id": "i-during",
+        "tick": 4,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-up",
+        "tick": 5,
+        "seq": 0,
+        "kind": "up",
+        "port": "desk"
+      },
+      {
+        "id": "cf-b-report-v220",
+        "tick": 5,
+        "seq": 1,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "i-after",
+        "tick": 5,
+        "seq": 2,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-other",
+        "tick": 5,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-readmit",
+        "tick": 7,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 220,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "i-vlan220",
+        "tick": 7,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 220,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      },
+      {
+        "id": "i-rejoin",
+        "tick": 8,
+        "seq": 0,
+        "kind": "report",
+        "port": "desk",
+        "vlan": 110,
+        "group": "239.4.10.9"
+      },
+      {
+        "id": "i-clear",
+        "tick": 8,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.4.10.9",
+        "source": "192.0.2.31",
+        "octets": 164
+      }
+    ]
+  },
+  "left": {
+    "member_ttl": 9,
+    "router_ttl": 3,
+    "withdraw_wait": 3,
+    "unknown": "flood",
+    "pinned": []
+  },
+  "right": {
+    "member_ttl": 9,
+    "router_ttl": 3,
+    "withdraw_wait": 3,
+    "unknown": "routers",
+    "pinned": []
+  },
+  "observation": {
+    "windows": [
+      {
+        "id": "i-leaf-before",
+        "vlan": 110,
+        "port": "leaf",
+        "start": 1,
+        "end": 4
+      },
+      {
+        "id": "i-leaf-after",
+        "vlan": 110,
+        "port": "leaf",
+        "start": 5,
+        "end": 10
+      },
+      {
+        "id": "i-route",
+        "vlan": 110,
+        "port": "route",
+        "start": 1,
+        "end": 6
+      },
+      {
+        "id": "i-desk",
+        "vlan": 110,
+        "port": "desk",
+        "start": 1,
+        "end": 7
+      },
+      {
+        "id": "i-lab",
+        "vlan": 220,
+        "port": "lab",
+        "start": 5,
+        "end": 9
+      }
+    ],
+    "seen": [
+      {
+        "frame": "i-steady",
+        "port": "desk"
+      },
+      {
+        "frame": "i-steady",
+        "port": "route"
+      },
+      {
+        "frame": "i-edge",
+        "port": "desk"
+      },
+      {
+        "frame": "i-during",
+        "port": "route"
+      },
+      {
+        "frame": "i-after",
+        "port": "desk"
+      },
+      {
+        "frame": "i-after",
+        "port": "leaf"
+      },
+      {
+        "frame": "i-other",
+        "port": "lab"
+      }
+    ]
+  }
+}

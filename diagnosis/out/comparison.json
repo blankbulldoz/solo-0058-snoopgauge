@@ -1,0 +1,1451 @@
+{
+  "ruleset": "snoopgauge-1",
+  "base_source": "examples/incident.json",
+  "baseline": {
+    "egress": {
+      "left": {
+        "i-steady": [
+          "desk",
+          "route"
+        ],
+        "i-edge": [
+          "desk"
+        ],
+        "i-during": [
+          "aux",
+          "leaf",
+          "route"
+        ],
+        "i-after": [
+          "aux",
+          "desk",
+          "leaf",
+          "route"
+        ],
+        "i-other": [
+          "aux",
+          "desk",
+          "lab"
+        ],
+        "i-vlan220": [
+          "desk"
+        ],
+        "i-clear": [
+          "desk"
+        ]
+      },
+      "right": {
+        "i-steady": [
+          "desk",
+          "route"
+        ],
+        "i-edge": [
+          "desk"
+        ],
+        "i-during": [],
+        "i-after": [],
+        "i-other": [],
+        "i-vlan220": [
+          "desk"
+        ],
+        "i-clear": [
+          "desk"
+        ]
+      }
+    },
+    "modes": {
+      "left": {
+        "i-steady": "registered",
+        "i-edge": "registered",
+        "i-during": "unknown-flood",
+        "i-after": "unknown-flood",
+        "i-other": "unknown-flood",
+        "i-vlan220": "registered",
+        "i-clear": "registered"
+      },
+      "right": {
+        "i-steady": "registered",
+        "i-edge": "registered",
+        "i-during": "unknown-routers",
+        "i-after": "unknown-routers",
+        "i-other": "unknown-routers",
+        "i-vlan220": "registered",
+        "i-clear": "registered"
+      }
+    },
+    "deviations": {
+      "left": [
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 1,
+          "vlan": 110,
+          "port": "route",
+          "status": "missing",
+          "label": "预计却未见",
+          "windows": [
+            "i-route"
+          ],
+          "seen": false,
+          "predicted": true,
+          "reason": "unknown-flood"
+        }
+      ],
+      "right": [
+        {
+          "frame": "i-during",
+          "tick": 4,
+          "seq": 1,
+          "vlan": 110,
+          "port": "route",
+          "status": "unexpected",
+          "label": "额外副本",
+          "windows": [
+            "i-route"
+          ],
+          "seen": true,
+          "predicted": false,
+          "reason": "pruned"
+        },
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 1,
+          "vlan": 110,
+          "port": "desk",
+          "status": "unexpected",
+          "label": "额外副本",
+          "windows": [
+            "i-desk"
+          ],
+          "seen": true,
+          "predicted": false,
+          "reason": "pruned"
+        },
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 1,
+          "vlan": 110,
+          "port": "leaf",
+          "status": "unexpected",
+          "label": "额外副本",
+          "windows": [
+            "i-leaf-after"
+          ],
+          "seen": true,
+          "predicted": false,
+          "reason": "pruned"
+        },
+        {
+          "frame": "i-other",
+          "tick": 5,
+          "seq": 2,
+          "vlan": 220,
+          "port": "lab",
+          "status": "unexpected",
+          "label": "额外副本",
+          "windows": [
+            "i-lab"
+          ],
+          "seen": true,
+          "predicted": false,
+          "reason": "pruned"
+        }
+      ]
+    }
+  },
+  "cf_a_matrix": [
+    {
+      "name": "CF-A-@t1.seq0",
+      "edit": "在原事件流中仅增加一条 query(id 见输入)：port=route, vlan=110；策略与镜像观测不变",
+      "compare": {
+        "left": [
+          {
+            "frame": "i-edge",
+            "tick": 3,
+            "seq": 0,
+            "vlan": 110,
+            "base_mode": "registered",
+            "cf_mode": "registered",
+            "base_egress": [
+              "desk"
+            ],
+            "cf_egress": [
+              "desk",
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "frame": "i-edge",
+            "tick": 3,
+            "seq": 0,
+            "vlan": 110,
+            "base_mode": "registered",
+            "cf_mode": "registered",
+            "base_egress": [
+              "desk"
+            ],
+            "cf_egress": [
+              "desk",
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF-A-@t2.seq1（canonical early）",
+      "edit": "在原事件流中仅增加一条 query(id 见输入)：port=route, vlan=110；策略与镜像观测不变",
+      "compare": {
+        "left": [
+          {
+            "frame": "i-edge",
+            "tick": 3,
+            "seq": 0,
+            "vlan": 110,
+            "base_mode": "registered",
+            "cf_mode": "registered",
+            "base_egress": [
+              "desk"
+            ],
+            "cf_egress": [
+              "desk",
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "frame": "i-edge",
+            "tick": 3,
+            "seq": 0,
+            "vlan": 110,
+            "base_mode": "registered",
+            "cf_mode": "registered",
+            "base_egress": [
+              "desk"
+            ],
+            "cf_egress": [
+              "desk",
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          },
+          {
+            "frame": "i-during",
+            "tick": 4,
+            "seq": 1,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "unknown-routers",
+            "base_egress": [],
+            "cf_egress": [
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "unexpected",
+                  "new": "confirmed"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF-A-@t3.seq1（canonical boundary）",
+      "edit": "在原事件流中仅增加一条 query(id 见输入)：port=route, vlan=110；策略与镜像观测不变",
+      "compare": {
+        "left": [],
+        "right": [
+          {
+            "frame": "i-during",
+            "tick": 4,
+            "seq": 1,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "unknown-routers",
+            "base_egress": [],
+            "cf_egress": [
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "unexpected",
+                  "new": "confirmed"
+                }
+              }
+            ]
+          },
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 1,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "unknown-routers",
+            "base_egress": [],
+            "cf_egress": [
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF-A-@t4.seq2",
+      "edit": "在原事件流中仅增加一条 query(id 见输入)：port=route, vlan=110；策略与镜像观测不变",
+      "compare": {
+        "left": [],
+        "right": [
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 1,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "unknown-routers",
+            "base_egress": [],
+            "cf_egress": [
+              "route"
+            ],
+            "port_edits": [
+              {
+                "port": "route",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "router"
+                },
+                "evidence": {
+                  "old": "confirmed-absent",
+                  "new": "missing"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cf_b_matrix": [
+    {
+      "name": "CF-B 仅 VLAN110",
+      "edit": "仅插入 desk/110 report（tick5，i-up 之后、帧之前），tick5 帧 seq 顺延",
+      "compare": {
+        "left": [
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 2,
+            "vlan": 110,
+            "base_mode": "unknown-flood",
+            "cf_mode": "registered",
+            "base_egress": [
+              "aux",
+              "desk",
+              "leaf",
+              "route"
+            ],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "aux",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                }
+              },
+              {
+                "port": "desk",
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "listener"
+                }
+              },
+              {
+                "port": "leaf",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "confirmed",
+                  "new": "unexpected"
+                }
+              },
+              {
+                "port": "route",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "missing",
+                  "new": "confirmed-absent"
+                }
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 2,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "registered",
+            "base_egress": [],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "desk",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "listener"
+                },
+                "evidence": {
+                  "old": "unexpected",
+                  "new": "confirmed"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF-B 仅 VLAN220",
+      "edit": "仅插入 desk/220 report（tick5），tick5 帧 seq 顺延",
+      "compare": {
+        "left": [
+          {
+            "frame": "i-other",
+            "tick": 5,
+            "seq": 3,
+            "vlan": 220,
+            "base_mode": "unknown-flood",
+            "cf_mode": "registered",
+            "base_egress": [
+              "aux",
+              "desk",
+              "lab"
+            ],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "aux",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                }
+              },
+              {
+                "port": "desk",
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "listener"
+                }
+              },
+              {
+                "port": "lab",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "confirmed",
+                  "new": "unexpected"
+                }
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "frame": "i-other",
+            "tick": 5,
+            "seq": 3,
+            "vlan": 220,
+            "base_mode": "unknown-routers",
+            "cf_mode": "registered",
+            "base_egress": [],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "desk",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "listener"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF-B 两 VLAN（canonical）",
+      "edit": "插入 desk/110 与 desk/220 两条 report（tick5），tick5 帧 seq 顺延",
+      "compare": {
+        "left": [
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 3,
+            "vlan": 110,
+            "base_mode": "unknown-flood",
+            "cf_mode": "registered",
+            "base_egress": [
+              "aux",
+              "desk",
+              "leaf",
+              "route"
+            ],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "aux",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                }
+              },
+              {
+                "port": "desk",
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "listener"
+                }
+              },
+              {
+                "port": "leaf",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "confirmed",
+                  "new": "unexpected"
+                }
+              },
+              {
+                "port": "route",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "missing",
+                  "new": "confirmed-absent"
+                }
+              }
+            ]
+          },
+          {
+            "frame": "i-other",
+            "tick": 5,
+            "seq": 4,
+            "vlan": 220,
+            "base_mode": "unknown-flood",
+            "cf_mode": "registered",
+            "base_egress": [
+              "aux",
+              "desk",
+              "lab"
+            ],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "aux",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                }
+              },
+              {
+                "port": "desk",
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "listener"
+                }
+              },
+              {
+                "port": "lab",
+                "forward": {
+                  "old": true,
+                  "new": false
+                },
+                "reason": {
+                  "old": "unknown-flood",
+                  "new": "pruned"
+                },
+                "evidence": {
+                  "old": "confirmed",
+                  "new": "unexpected"
+                }
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "frame": "i-after",
+            "tick": 5,
+            "seq": 3,
+            "vlan": 110,
+            "base_mode": "unknown-routers",
+            "cf_mode": "registered",
+            "base_egress": [],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "desk",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "listener"
+                },
+                "evidence": {
+                  "old": "unexpected",
+                  "new": "confirmed"
+                }
+              }
+            ]
+          },
+          {
+            "frame": "i-other",
+            "tick": 5,
+            "seq": 4,
+            "vlan": 220,
+            "base_mode": "unknown-routers",
+            "cf_mode": "registered",
+            "base_egress": [],
+            "cf_egress": [
+              "desk"
+            ],
+            "port_edits": [
+              {
+                "port": "desk",
+                "forward": {
+                  "old": false,
+                  "new": true
+                },
+                "reason": {
+                  "old": "pruned",
+                  "new": "listener"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "canonical": {
+    "cf_a_early": {
+      "left": [
+        {
+          "frame": "i-edge",
+          "tick": 3,
+          "seq": 0,
+          "vlan": 110,
+          "base_mode": "registered",
+          "cf_mode": "registered",
+          "base_egress": [
+            "desk"
+          ],
+          "cf_egress": [
+            "desk",
+            "route"
+          ],
+          "port_edits": [
+            {
+              "port": "route",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "router"
+              },
+              "evidence": {
+                "old": "confirmed-absent",
+                "new": "missing"
+              }
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "frame": "i-edge",
+          "tick": 3,
+          "seq": 0,
+          "vlan": 110,
+          "base_mode": "registered",
+          "cf_mode": "registered",
+          "base_egress": [
+            "desk"
+          ],
+          "cf_egress": [
+            "desk",
+            "route"
+          ],
+          "port_edits": [
+            {
+              "port": "route",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "router"
+              },
+              "evidence": {
+                "old": "confirmed-absent",
+                "new": "missing"
+              }
+            }
+          ]
+        },
+        {
+          "frame": "i-during",
+          "tick": 4,
+          "seq": 1,
+          "vlan": 110,
+          "base_mode": "unknown-routers",
+          "cf_mode": "unknown-routers",
+          "base_egress": [],
+          "cf_egress": [
+            "route"
+          ],
+          "port_edits": [
+            {
+              "port": "route",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "router"
+              },
+              "evidence": {
+                "old": "unexpected",
+                "new": "confirmed"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cf_a_boundary": {
+      "left": [],
+      "right": [
+        {
+          "frame": "i-during",
+          "tick": 4,
+          "seq": 1,
+          "vlan": 110,
+          "base_mode": "unknown-routers",
+          "cf_mode": "unknown-routers",
+          "base_egress": [],
+          "cf_egress": [
+            "route"
+          ],
+          "port_edits": [
+            {
+              "port": "route",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "router"
+              },
+              "evidence": {
+                "old": "unexpected",
+                "new": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 1,
+          "vlan": 110,
+          "base_mode": "unknown-routers",
+          "cf_mode": "unknown-routers",
+          "base_egress": [],
+          "cf_egress": [
+            "route"
+          ],
+          "port_edits": [
+            {
+              "port": "route",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "router"
+              },
+              "evidence": {
+                "old": "confirmed-absent",
+                "new": "missing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cf_b_110": {
+      "left": [
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 2,
+          "vlan": 110,
+          "base_mode": "unknown-flood",
+          "cf_mode": "registered",
+          "base_egress": [
+            "aux",
+            "desk",
+            "leaf",
+            "route"
+          ],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "aux",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              }
+            },
+            {
+              "port": "desk",
+              "reason": {
+                "old": "unknown-flood",
+                "new": "listener"
+              }
+            },
+            {
+              "port": "leaf",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "confirmed",
+                "new": "unexpected"
+              }
+            },
+            {
+              "port": "route",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "missing",
+                "new": "confirmed-absent"
+              }
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 2,
+          "vlan": 110,
+          "base_mode": "unknown-routers",
+          "cf_mode": "registered",
+          "base_egress": [],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "desk",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "listener"
+              },
+              "evidence": {
+                "old": "unexpected",
+                "new": "confirmed"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cf_b_220": {
+      "left": [
+        {
+          "frame": "i-other",
+          "tick": 5,
+          "seq": 3,
+          "vlan": 220,
+          "base_mode": "unknown-flood",
+          "cf_mode": "registered",
+          "base_egress": [
+            "aux",
+            "desk",
+            "lab"
+          ],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "aux",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              }
+            },
+            {
+              "port": "desk",
+              "reason": {
+                "old": "unknown-flood",
+                "new": "listener"
+              }
+            },
+            {
+              "port": "lab",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "confirmed",
+                "new": "unexpected"
+              }
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "frame": "i-other",
+          "tick": 5,
+          "seq": 3,
+          "vlan": 220,
+          "base_mode": "unknown-routers",
+          "cf_mode": "registered",
+          "base_egress": [],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "desk",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "listener"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cf_b_full": {
+      "left": [
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 3,
+          "vlan": 110,
+          "base_mode": "unknown-flood",
+          "cf_mode": "registered",
+          "base_egress": [
+            "aux",
+            "desk",
+            "leaf",
+            "route"
+          ],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "aux",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              }
+            },
+            {
+              "port": "desk",
+              "reason": {
+                "old": "unknown-flood",
+                "new": "listener"
+              }
+            },
+            {
+              "port": "leaf",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "confirmed",
+                "new": "unexpected"
+              }
+            },
+            {
+              "port": "route",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "missing",
+                "new": "confirmed-absent"
+              }
+            }
+          ]
+        },
+        {
+          "frame": "i-other",
+          "tick": 5,
+          "seq": 4,
+          "vlan": 220,
+          "base_mode": "unknown-flood",
+          "cf_mode": "registered",
+          "base_egress": [
+            "aux",
+            "desk",
+            "lab"
+          ],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "aux",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              }
+            },
+            {
+              "port": "desk",
+              "reason": {
+                "old": "unknown-flood",
+                "new": "listener"
+              }
+            },
+            {
+              "port": "lab",
+              "forward": {
+                "old": true,
+                "new": false
+              },
+              "reason": {
+                "old": "unknown-flood",
+                "new": "pruned"
+              },
+              "evidence": {
+                "old": "confirmed",
+                "new": "unexpected"
+              }
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "frame": "i-after",
+          "tick": 5,
+          "seq": 3,
+          "vlan": 110,
+          "base_mode": "unknown-routers",
+          "cf_mode": "registered",
+          "base_egress": [],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "desk",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "listener"
+              },
+              "evidence": {
+                "old": "unexpected",
+                "new": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "frame": "i-other",
+          "tick": 5,
+          "seq": 4,
+          "vlan": 220,
+          "base_mode": "unknown-routers",
+          "cf_mode": "registered",
+          "base_egress": [],
+          "cf_egress": [
+            "desk"
+          ],
+          "port_edits": [
+            {
+              "port": "desk",
+              "forward": {
+                "old": false,
+                "new": true
+              },
+              "reason": {
+                "old": "pruned",
+                "new": "listener"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "self_checks": [
+    {
+      "name": "基线左策略出口",
+      "ok": true,
+      "detail": "{\"i-steady\": [\"desk\", \"route\"], \"i-edge\": [\"desk\"], \"i-during\": [\"aux\", \"leaf\", \"route\"], \"i-after\": [\"aux\", \"desk\", \"leaf\", \"route\"], \"i-other\": [\"aux\", \"desk\", \"lab\"], \"i-vlan220\": [\"desk\"], \"i-clear\": [\"desk\"]}"
+    },
+    {
+      "name": "基线右策略出口",
+      "ok": true,
+      "detail": "{\"i-steady\": [\"desk\", \"route\"], \"i-edge\": [\"desk\"], \"i-during\": [], \"i-after\": [], \"i-other\": [], \"i-vlan220\": [\"desk\"], \"i-clear\": [\"desk\"]}"
+    },
+    {
+      "name": "最早资格变化=route 路由器资格 t3 到期",
+      "ok": true,
+      "detail": "{\"table\": \"router\", \"cause\": \"timeout\", \"vlan\": 110, \"port\": \"route\", \"deadline\": 3, \"query\": \"i-query\", \"group\": null}"
+    },
+    {
+      "name": "左策略首个镜像偏差=i-after@route missing(t5)",
+      "ok": true,
+      "detail": "[{\"frame\": \"i-after\", \"tick\": 5, \"seq\": 1, \"vlan\": 110, \"port\": \"route\", \"status\": \"missing\", \"label\": \"预计却未见\", \"windows\": [\"i-route\"], \"seen\": false, \"predicted\": true, \"reason\": \"unknown-flood\"}]"
+    },
+    {
+      "name": "右策略首个镜像偏差=i-during@route unexpected(t4)",
+      "ok": true,
+      "detail": "[{\"frame\": \"i-during\", \"tick\": 4, \"seq\": 1, \"vlan\": 110, \"port\": \"route\", \"status\": \"unexpected\", \"label\": \"额外副本\", \"windows\": [\"i-route\"], \"seen\": true, \"predicted\": false, \"reason\": \"pruned\"}, {\"frame\": \"i-after\", \"tick\": 5, \"seq\": 1, \"vlan\": 110, \"port\": \"desk\", \"status\": \"unexpected\", \"label\": \"额外副本\", \"windows\": [\"i-desk\"], \"seen\": true, \"predicted\": false, \"reason\": \"pruned\"}, {\"frame\": \"i-after\", \"tick\": 5, \"seq\": 1, \"vlan\": 110, \"port\": \"leaf\", \"status\": \"unexpected\", \"label\": \"额外副本\", \"windows\": [\"i-leaf-after\"], \"seen\": true, \"predicted\": false, \"reason\": \"pruned\"}, {\"frame\": \"i-other\", \"tick\": 5, \"seq\": 2, \"vlan\": 220, \"port\": \"lab\", \"status\": \"unexpected\", \"label\": \"额外副本\", \"windows\": [\"i-lab\"], \"seen\": true, \"predicted\": false, \"reason\": \"pruned\"}]"
+    },
+    {
+      "name": "左策略全部偏差仅 i-after@route missing",
+      "ok": true,
+      "detail": "[{\"frame\": \"i-after\", \"tick\": 5, \"seq\": 1, \"vlan\": 110, \"port\": \"route\", \"status\": \"missing\", \"label\": \"预计却未见\", \"windows\": [\"i-route\"], \"seen\": false, \"predicted\": true, \"reason\": \"unknown-flood\"}]"
+    },
+    {
+      "name": "空窗刻度 i-during 的 leaf 未覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空窗结束后 i-after@leaf 左策略 confirmed 且命中 i-leaf-after",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "i-after@leaf 在右策略为 unexpected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "t4 可新增观测的无镜像下游端口只有 aux",
+      "ok": true,
+      "detail": "[\"aux\"]"
+    },
+    {
+      "name": "CF-A(t2 续查询) 两策略 i-edge 均增 route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF-A(t3 续查询) 左策略出口集合不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF-A(t3 续查询) 右策略 i-during/i-after 增 route",
+      "ok": true,
+      "detail": "{\"i-during\": [[], [\"route\"]], \"i-after\": [[], [\"route\"]]}"
+    },
+    {
+      "name": "CF-B 全补报 left: i-after/i-other 收敛到 desk",
+      "ok": true,
+      "detail": "{\"i-after\": [[\"aux\", \"desk\", \"leaf\", \"route\"], [\"desk\"]], \"i-other\": [[\"aux\", \"desk\", \"lab\"], [\"desk\"]]}"
+    },
+    {
+      "name": "CF-B 全补报 right: i-after/i-other 收敛到 desk",
+      "ok": true,
+      "detail": "{\"i-after\": [[], [\"desk\"]], \"i-other\": [[], [\"desk\"]]}"
+    },
+    {
+      "name": "CF-B 仅 VLAN110 只改 i-after",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CF-B 仅 VLAN220 只改 i-other",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "凭据可复算 incident.base",
+      "ok": true,
+      "detail": "4f432b86ece771ccaac222d8dd056a30bb1f4a6ca9625d8da5d9a8a8b64a5cbe"
+    },
+    {
+      "name": "凭据可复算 cf-a-router-renew-early",
+      "ok": true,
+      "detail": "b58404dbd89619acaac20ce60c33ef079255597ee0212af3671ef3c362de0df0"
+    },
+    {
+      "name": "凭据可复算 cf-a-router-renew-boundary",
+      "ok": true,
+      "detail": "668e26f6dc15ebb5d05aaa8f20686170766e635bd35a4309766153e0bb003e17"
+    },
+    {
+      "name": "凭据可复算 cf-b-desk-immediate",
+      "ok": true,
+      "detail": "65e0cd2b2483f8ad624b7750a99c32c2c31888386ed6aca4a1923be18012f81b"
+    }
+  ]
+}

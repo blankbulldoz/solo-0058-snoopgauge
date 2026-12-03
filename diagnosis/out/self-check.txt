@@ -1,0 +1,21 @@
+[PASS] 基线左策略出口 {"i-steady": ["desk", "route"], "i-edge": ["desk"], "i-during": ["aux", "leaf", "route"], "i-after": ["aux", "desk", "leaf", "route"], "i-other": ["aux", "desk", "lab"], "i-vlan220": ["desk"], "i-clear": ["desk"]}
+[PASS] 基线右策略出口 {"i-steady": ["desk", "route"], "i-edge": ["desk"], "i-during": [], "i-after": [], "i-other": [], "i-vlan220": ["desk"], "i-clear": ["desk"]}
+[PASS] 最早资格变化=route 路由器资格 t3 到期 {"table": "router", "cause": "timeout", "vlan": 110, "port": "route", "deadline": 3, "query": "i-query", "group": null}
+[PASS] 左策略首个镜像偏差=i-after@route missing(t5) [{"frame": "i-after", "tick": 5, "seq": 1, "vlan": 110, "port": "route", "status": "missing", "label": "预计却未见", "windows": ["i-route"], "seen": false, "predicted": true, "reason": "unknown-flood"}]
+[PASS] 右策略首个镜像偏差=i-during@route unexpected(t4) [{"frame": "i-during", "tick": 4, "seq": 1, "vlan": 110, "port": "route", "status": "unexpected", "label": "额外副本", "windows": ["i-route"], "seen": true, "predicted": false, "reason": "pruned"}, {"frame": "i-after", "tick": 5, "seq": 1, "vlan": 110, "port": "desk", "status": "unexpected", "label": "额外副本", "windows": ["i-desk"], "seen": true, "predicted": false, "reason": "pruned"}, {"frame": "i-after", "tick": 5, "seq": 1, "vlan": 110, "port": "leaf", "status": "unexpected", "label": "额外副本", "windows": ["i-leaf-after"], "seen": true, "predicted": false, "reason": "pruned"}, {"frame": "i-other", "tick": 5, "seq": 2, "vlan": 220, "port": "lab", "status": "unexpected", "label": "额外副本", "windows": ["i-lab"], "seen": true, "predicted": false, "reason": "pruned"}]
+[PASS] 左策略全部偏差仅 i-after@route missing [{"frame": "i-after", "tick": 5, "seq": 1, "vlan": 110, "port": "route", "status": "missing", "label": "预计却未见", "windows": ["i-route"], "seen": false, "predicted": true, "reason": "unknown-flood"}]
+[PASS] 空窗刻度 i-during 的 leaf 未覆盖 
+[PASS] 空窗结束后 i-after@leaf 左策略 confirmed 且命中 i-leaf-after 
+[PASS] i-after@leaf 在右策略为 unexpected 
+[PASS] t4 可新增观测的无镜像下游端口只有 aux ["aux"]
+[PASS] CF-A(t2 续查询) 两策略 i-edge 均增 route 
+[PASS] CF-A(t3 续查询) 左策略出口集合不变 
+[PASS] CF-A(t3 续查询) 右策略 i-during/i-after 增 route {"i-during": [[], ["route"]], "i-after": [[], ["route"]]}
+[PASS] CF-B 全补报 left: i-after/i-other 收敛到 desk {"i-after": [["aux", "desk", "leaf", "route"], ["desk"]], "i-other": [["aux", "desk", "lab"], ["desk"]]}
+[PASS] CF-B 全补报 right: i-after/i-other 收敛到 desk {"i-after": [[], ["desk"]], "i-other": [[], ["desk"]]}
+[PASS] CF-B 仅 VLAN110 只改 i-after 
+[PASS] CF-B 仅 VLAN220 只改 i-other 
+[PASS] 凭据可复算 incident.base 4f432b86ece771ccaac222d8dd056a30bb1f4a6ca9625d8da5d9a8a8b64a5cbe
+[PASS] 凭据可复算 cf-a-router-renew-early b58404dbd89619acaac20ce60c33ef079255597ee0212af3671ef3c362de0df0
+[PASS] 凭据可复算 cf-a-router-renew-boundary 668e26f6dc15ebb5d05aaa8f20686170766e635bd35a4309766153e0bb003e17
+[PASS] 凭据可复算 cf-b-desk-immediate 65e0cd2b2483f8ad624b7750a99c32c2c31888386ed6aca4a1923be18012f81b
