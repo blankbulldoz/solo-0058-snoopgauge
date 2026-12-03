@@ -454,6 +454,25 @@
       "verification": "python3 -m snoopgauge --check=receipt"
     },
     {
+      "id": "handoff",
+      "name": "凭据交接复核",
+      "entry": "/api/receipt、/api/verify",
+      "success": "等价重排用原凭据放行，两组篡改凭据分别被结果摘要与外层指纹拒绝",
+      "failure": "只查外层自洽而放过旧摘要，或只重算结果而放过旧外层指纹",
+      "module_ids": [
+        "gateway",
+        "application",
+        "mirror",
+        "receipt"
+      ],
+      "steps": [
+        "只改变传输排列的输入归一化后等价，原凭据仍通过",
+        "撤掉重叠窗口后出口集合不变、判定有变有守，结果摘要变化",
+        "旧结果摘要配相符外层、有效新摘要配旧外层指纹均被拒绝，新凭据作对照通过"
+      ],
+      "verification": "python3 -m snoopgauge --check=handoff"
+    },
+    {
       "id": "incident",
       "name": "恢复窗口镜像复核",
       "entry": "/api/study",

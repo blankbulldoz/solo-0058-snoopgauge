@@ -5,6 +5,7 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from . import handoff
 from .codec import decode, encode
 from .server import create_server
 
@@ -131,5 +132,7 @@ def exercise(name, call):
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')
         assert len(study['left']['frames']) == 10
+    elif name == 'handoff':
+        handoff.run(call, document, study)
     else:
         raise SystemExit(f'未知检查 {name}')

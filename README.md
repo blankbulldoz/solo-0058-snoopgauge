@@ -30,4 +30,7 @@ python3 -m snoopgauge --port 8846
 python3 -m snoopgauge --check=ordering
 python3 -m snoopgauge --check=observation
 python3 -m snoopgauge --check=receipt
+python3 -m snoopgauge --check=handoff
 ```
+
+`handoff` 复核凭据交接：只改变传输排列的输入须能用原凭据放行；只改变镜像证据后，带旧结果摘要但外层相符、带有效新结果摘要但保留旧外层指纹的两组篡改凭据均须拒绝，并以可通过的新凭据作对照。外层摘要在用例中独立重算，逐包断言标明哪道关卡拦截哪类变化。
