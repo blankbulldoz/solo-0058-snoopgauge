@@ -13,7 +13,7 @@
   <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>听栅</h1><p>二层组播回放台</p></div></div>
   <div class="toolbar">
     <label for="sample">录制样例</label>
-    <select id="sample"><option value="bench">青砾楼 · 双 VLAN</option><option value="boundary">薄桁楼 · 计时边界</option><option value="incident">雾梁楼 · 恢复窗口</option></select>
+    <select id="sample"><option value="bench">青砾楼 · 双 VLAN</option><option value="boundary">薄桁楼 · 计时边界</option><option value="incident">雾梁楼 · 恢复窗口</option><option value="capture">短录制 · 补采示范</option></select>
     <button id="edit">编辑 / 导入</button><button id="seal" class="bright" disabled>导出凭据</button>
   </div>
 </header>
@@ -26,7 +26,7 @@
   <section class="console" aria-label="录制检查">
     <div class="traffic">
       <div class="traffic-head">
-        <nav aria-label="回放视图"><button data-tab="frames" aria-pressed="true">数据报</button><button data-tab="journal" aria-pressed="false">控制事件</button><button data-tab="changes" aria-pressed="false">策略对照</button><button data-tab="closing" aria-pressed="false">窗口末态</button></nav>
+        <nav aria-label="回放视图"><button data-tab="frames" aria-pressed="true">数据报</button><button data-tab="journal" aria-pressed="false">控制事件</button><button data-tab="changes" aria-pressed="false">策略对照</button><button data-tab="closing" aria-pressed="false">窗口末态</button><button data-tab="plan" aria-pressed="false">补采计划</button></nav>
         <div class="filters"><label>VLAN <select id="lane"><option value="">全部</option></select></label><label>策略 <select id="policy"><option value="left">基线</option><option value="right">候选</option></select></label></div>
       </div>
       <div id="stream" class="table-scroll" tabindex="0" aria-label="录制明细"></div>

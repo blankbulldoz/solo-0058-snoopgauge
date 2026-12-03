@@ -31,7 +31,8 @@
         "snoopgauge/web/main.js",
         "snoopgauge/web/stream.js",
         "snoopgauge/web/inspector.js",
-        "snoopgauge/web/editor.js"
+        "snoopgauge/web/editor.js",
+        "snoopgauge/web/planner.js"
       ]
     },
     {
@@ -137,8 +138,8 @@
     {
       "id": "mirror",
       "name": "镜像证据",
-      "responsibility": "镜像证据",
-      "owned_facts": "覆盖区间、目击与预测判定",
+      "responsibility": "镜像证据与有限额度补采计划",
+      "owned_facts": "覆盖区间、目击与预测判定、链路代次内的补采窗口与并发额度",
       "consumers": [
         "application",
         "readouts"
@@ -146,7 +147,8 @@
       "paths": [
         "snoopgauge/coverage.py",
         "snoopgauge/sightings.py",
-        "snoopgauge/verdict.py"
+        "snoopgauge/verdict.py",
+        "snoopgauge/planner.py"
       ]
     },
     {
@@ -471,6 +473,25 @@
         "i-during 的 leaf 未覆盖，i-after 已确认"
       ],
       "verification": "python3 -m snoopgauge --check=incident"
+    },
+    {
+      "id": "capture",
+      "name": "有限额度补采计划",
+      "entry": "/api/plan",
+      "success": "最优总分 15 可全枚举复核，物理、并发与额度失败分别标注",
+      "failure": "把增加额度也无法完成的目标误报为额度问题",
+      "module_ids": [
+        "gateway",
+        "ingest",
+        "application",
+        "mirror",
+        "workspace"
+      ],
+      "steps": [
+        "预热首刻花额度且无证据，掉线代次不可开启、恢复重新预热，同刻最多两路",
+        "共用窗口服务多项目标，全枚举复核最优总分并区分额度、物理可用性与并发限制"
+      ],
+      "verification": "python3 -m snoopgauge --check=capture"
     },
     {
       "id": "web",

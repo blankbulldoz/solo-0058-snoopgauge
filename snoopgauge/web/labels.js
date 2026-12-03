@@ -14,3 +14,12 @@ export const evidence = {
   missing: '预计出口未见', unexpected: '观察到额外副本',
 };
 export const position = row => `${row.tick}.${row.seq}`;
+export const planStatus = {
+  covered: '已有镜像即得分', scheduled: '已排入补采窗口', budget: '增加额度后可完成',
+  physical: '物理可用性不足', contention: '同刻并发超限',
+};
+export const outletState = {existing: '已有镜像', scheduled: '本轮补采', missing: '仍缺证据'};
+export const blockerReason = {
+  'port-down': '端口掉线期间不可开启', 'first-up': '恢复首刻无法预热',
+  contention: '同刻并发超过两路', budget: '本轮额度不足', unscheduled: '未排入本轮',
+};

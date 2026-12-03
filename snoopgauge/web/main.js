@@ -2,9 +2,11 @@ import {download, request, requestText} from './api.js';
 import {el, get, notice} from './dom.js';
 import {configureEditor} from './editor.js';
 import {inspect} from './inspector.js';
+import {plannerPanel, resetPlanner} from './planner.js';
 import {listedIds, stream} from './stream.js';
 
 const state = {tab: 'frames', policy: 'left', lane: '', selected: null, input: null, study: null};
+window.__snoopgaugeState = state;
 let loading = false;
 
 function render() {
@@ -22,6 +24,13 @@ function render() {
     item.append(el('dt', label), el('dd', value));
     return item;
   }));
+  const filters = document.querySelector('.filters');
+  filters.hidden = state.tab === 'plan';
+  if (state.tab === 'plan') {
+    get('stream').replaceChildren(plannerPanel());
+    get('inspector').replaceChildren(el('p', '在左侧填入总额度和关心的数据报出口，生成补采安排后这里会同步显示说明。', 'empty'));
+    return;
+  }
   const ids = listedIds(state.study, state);
   if (!ids.includes(state.selected)) state.selected = ids[0] ?? null;
   get('stream').replaceChildren(stream(state.study, state, choose));
@@ -43,6 +52,7 @@ async function apply(input) {
   Object.assign(state, {input: normalized, study, selected: null, lane: ''});
   get('lane').replaceChildren(new Option('全部', ''), ...normalized.recording.vlans.map(lane => new Option(lane.id, lane.id)));
   get('seal').disabled = false;
+  resetPlanner();
   notice(get('status'));
   render();
 }

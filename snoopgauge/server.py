@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 
 from .codec import decode, encode
 from .fields import InputError
+from .planner import capture_plan
 from .receipt import seal, verify
 from .samples import AVAILABLE, sample
 from .workbench import load_workbench
@@ -13,6 +14,7 @@ LIMIT = 2 * 1024 * 1024
 ACTIONS = {
     '/api/normalize': lambda payload: load_workbench(payload).document(),
     '/api/study': lambda payload: load_workbench(payload).study(),
+    '/api/plan': capture_plan,
     '/api/receipt': lambda payload: seal(load_workbench(payload)),
     '/api/verify': verify,
 }

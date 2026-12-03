@@ -13,6 +13,67 @@ def port(run, frame, name):
     return next(row for row in run['frames'][frame]['ports'] if row['port'] == name)
 
 
+def exercise_capture(call):
+    document = call('/api/sample/capture')
+    target = {
+        'g1': ('c-f1', 7, [('desk',), ('leaf',)]),
+        'g7': ('c-f1', 4, [('leaf',)]),
+        'g2': ('c-f2', 4, [('route',)]),
+        'g3': ('c-f3', 6, [('aux',)]),
+        'g4': ('c-f4', 5, [('aux',)]),
+        'g5': ('c-f5', 8, [('desk',), ('leaf',), ('route',)]),
+        'g6': ('c-f6', 3, [('route',)]),
+    }
+    payload = {'workbench': document, 'budget': 5, 'targets': [
+        dict(id=tid, frame=frame, weight=weight,
+             outlets=[dict(vlan=110, port=outlet[0]) for outlet in outlets])
+        for tid, (frame, weight, outlets) in target.items()]}
+    plan = call('/api/plan', payload)
+    totals = plan['totals']
+    assert totals['budget'] == 5 and totals['spent'] == 4 and totals['remaining'] == 1
+    assert totals['score'] == 15 and totals['unlimited_score'] == 18 and totals['full_score'] == 37
+    assert totals['peak_channels'] == 2 and totals['max_channels'] == 2
+    # 独立全枚举复核最优总分，供值班交接
+    proof = plan['proof']['exhaustive']
+    assert proof['subsets'] == 128 and proof['matches'] and proof['score'] == 15 and proof['cost'] == 4
+    items = {item['id']: item for item in plan['items']}
+    assert {tid: items[tid]['status'] for tid in target} == {
+        'g1': 'scheduled', 'g7': 'scheduled', 'g2': 'scheduled', 'g3': 'physical',
+        'g4': 'physical', 'g5': 'contention', 'g6': 'budget'}
+    assert items['g1']['scored'] and items['g7']['scored'] and items['g2']['scored']
+    assert not any(items[tid]['scored'] for tid in ('g3', 'g4', 'g5', 'g6'))
+    # 共用窗口：g1 与 g7 由同一段 leaf 窗口服务，首刻 0 预热、刻度 1 才是证据
+    shared = next(session for session in plan['sessions'] if session['port'] == 'leaf')
+    assert shared['serves'] == ['g1', 'g7'] and shared['warmup'] == 0 and shared['evidence_ticks'] == [1]
+    assert shared['spend'] == 2
+    # 同刻抢两路：刻度 1 开 leaf，刻度 1 再开 route，峰值恰为两路
+    route_window = next(session for session in plan['sessions'] if session['port'] == 'route')
+    assert route_window['start'] == 1 and route_window['end'] == 3
+    assert sum(session['spend'] for session in plan['sessions']) == totals['spent']
+    # 物理可用性：掉线刻度与恢复首刻即使加额度也无法完成
+    assert items['g3']['blockers'][0]['reason'] == 'port-down'
+    assert items['g4']['blockers'][0]['reason'] == 'first-up'
+    # 并发限制：g5 需要同刻三路，冲突发生在它自己的报文刻度
+    assert items['g5']['conflicts'] == [
+        dict(tick=4, channels=['110:desk', '110:leaf', '110:route'])]
+    assert {need['port'] for need in items['g5']['missing']} == {'desk', 'leaf', 'route'}
+    # 额度区分：g6 物理可行、不冲突，仅差一格额度
+    assert items['g6']['required_quota'] == 6 and items['g6']['shortfall'] == 1
+    richer = call('/api/plan', {**payload, 'budget': 6})
+    assert richer['totals']['score'] == 18 and {item['id'] for item in richer['items'] if item['scored']} >= {'g6'}
+    # 已有镜像也算证据：desk 在 c-f1 已有覆盖，g1 不为它花额度
+    assert all(session['port'] != 'desk' for session in plan['sessions'])
+    assert items['g1']['outlets'][0]['state'] == 'existing'
+    free = call('/api/plan', {'workbench': document, 'budget': 1, 'targets': [
+        dict(id='h0', frame='c-f1', weight=9, outlets=[dict(vlan=110, port='desk')])]})
+    assert free['totals']['score'] == 9 and free['totals']['spent'] == 0
+    assert free['items'][0]['status'] == 'covered'
+    # 输入错误带中文说明并以 422 返回
+    broken = {'workbench': document, 'budget': 5, 'targets': [
+        dict(id='x1', frame='c-f2', weight=1, outlets=[dict(vlan=220, port='route')])]}
+    assert '同属 VLAN' in call('/api/plan', broken, 422)['error']
+
+
 def check(name):
     with create_server(0) as server:
         thread = Thread(target=server.serve_forever, kwargs={'poll_interval': 0.05}, daemon=True)
@@ -39,8 +100,8 @@ def check(name):
 
 def exercise(name, call):
     example = 'boundary' if name in ('ordering', 'deadline', 'closing', 'ingress') else 'bench'
-    if name == 'incident':
-        example = 'incident'
+    if name == 'incident' or name == 'capture':
+        example = 'incident' if name == 'incident' else 'capture'
     document = call('/api/sample/' + example)
     if name == 'normalize':
         original = call('/api/normalize', document)
@@ -127,9 +188,13 @@ def exercise(name, call):
         assert port(left, 'i-after', 'leaf')['evidence']['status'] == 'confirmed'
         assert port(right, 'i-after', 'leaf')['evidence']['status'] == 'unexpected'
         assert port(left, 'i-clear', 'desk')['member']['report'] == 'i-rejoin'
+    elif name == 'capture':
+        exercise_capture(call)
     elif name == 'web':
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')
+        assert b'configurePlanner' in call('/assets/planner.js')
+        assert '补采计划'.encode() in call('/')
         assert len(study['left']['frames']) == 10
     else:
         raise SystemExit(f'未知检查 {name}')
