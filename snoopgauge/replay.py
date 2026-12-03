@@ -47,5 +47,11 @@ class Replay:
             return 'ignored-down'
         if event.kind == 'query':
             self.routers.learn(event, self.policy)
+            if self.policy.query_leave != 'response' or 'group' not in event.data:
+                return 'router-learned'
+            if 'relay' in event.data:
+                return self.members.accept_query(event, link.generation)
+            if 'response' in event.data:
+                self.members.offer_query(event, link.generation)
             return 'router-learned'
         return self.members.apply(event, self.policy)

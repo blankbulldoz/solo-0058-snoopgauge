@@ -7,6 +7,7 @@ export const behavior = {
   'port-down': '出口断开', listener: '活动监听', router: '路由器端口', pruned: '无监听或路由器资格',
   'router-learned': '学习路由器端口', 'ignored-down': '断开期间忽略', 'already-waiting': '保持等待',
   learned: '建立监听', renewed: '刷新监听', waiting: '等待离开', absent: '当前无监听',
+  'waiting-shortened': '查询缩短等待',
   unchanged: '链路状态未变', up: '链路已恢复', down: '链路已断开', listening: '监听中',
 };
 export const evidence = {

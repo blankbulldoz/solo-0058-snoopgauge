@@ -6,7 +6,7 @@ from .fields import InputError, integer, record, token
 KINDS = {
     'up': ((), ()), 'down': ((), ()),
     'report': (('vlan', 'group'), ()), 'withdraw': (('vlan', 'group'), ()),
-    'query': (('vlan',), ('group',)),
+    'query': (('vlan',), ('group', 'response', 'relay')),
     'frame': (('vlan', 'group', 'source', 'octets'), ()),
 }
 
@@ -41,6 +41,15 @@ def parse_event(row, topology, ticks):
         topology.require_lane_port(data['vlan'], port)
     if 'group' in row:
         data['group'] = group_address(row['group'])
+    if kind == 'query':
+        if 'group' not in row and ('response' in row or 'relay' in row):
+            raise InputError('查询响应期限与转发引用仅能用于组特定查询')
+        if 'response' in row and 'relay' in row:
+            raise InputError('查询不能同时作为发出与接收副本')
+        if 'response' in row:
+            data['response'] = integer(row['response'], '查询响应期限', 1, 10000)
+        if 'relay' in row:
+            data['relay'] = token(row['relay'], '查询转发引用')
     if kind == 'frame':
         data['source'] = source_address(row['source'])
         data['octets'] = integer(row['octets'], '数据报字节数', 20, 65535)

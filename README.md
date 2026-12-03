@@ -20,9 +20,10 @@ python3 -m snoopgauge --port 8846
 | `examples/bench.json` | 双 VLAN、同组多源、镜像覆盖重叠、端口重连 |
 | `examples/boundary.json` | 同刻顺序、监听/路由器老化边界和断开入口 |
 | `examples/incident.json` | 链路恢复、邻接超时与不完整镜像 |
+| `examples/querywait.json` | 组特定查询按响应时长缩短离开等待及断链、续报边界 |
 | `PROJECT_SPEC.md` | 精确的状态、转发、观察和规则版本语义 |
 
-`GET /api/sample/{bench,boundary,incident}` 取样例。`POST /api/normalize` 验证并返回规范输入。`POST /api/study` 回放两套策略。`POST /api/receipt` 生成凭据。`POST /api/verify` 验证规则版本与摘要并返回可复算输入。POST 使用 UTF-8 JSON，最大 2 MiB。无效输入返回带错误信息的 JSON。录制最多 24 个物理端口、16 个 VLAN、1500 条事件和 10000 个刻度。时间单位由录制者选择，同一录制内保持一致。样例只使用合成事件。
+`GET /api/sample/{bench,boundary,incident,querywait}` 取样例。`POST /api/normalize` 验证并返回规范输入。`POST /api/study` 回放两套策略。`POST /api/receipt` 生成凭据。`POST /api/verify` 验证规则版本与摘要并返回可复算输入。POST 使用 UTF-8 JSON，最大 2 MiB。无效输入返回带错误信息的 JSON。录制最多 24 个物理端口、16 个 VLAN、1500 条事件和 10000 个刻度。时间单位由录制者选择，同一录制内保持一致。样例只使用合成事件。
 
 正式测试延后。可运行清单中所有生产入口检查，或挑选其中一项。
 
@@ -30,4 +31,5 @@ python3 -m snoopgauge --port 8846
 python3 -m snoopgauge --check=ordering
 python3 -m snoopgauge --check=observation
 python3 -m snoopgauge --check=receipt
+python3 -m snoopgauge --check=querywait
 ```

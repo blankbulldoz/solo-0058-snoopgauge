@@ -26,9 +26,9 @@ export function stream(study, state, choose) {
   }
   const result = document.createDocumentFragment();
   result.append(el('h3', `刻度 ${run.closing.tick} · 监听表`, 'subhead'),
-    table(['VLAN', '目的组', '端口', '状态', '到期刻度'], entries(run.closing.listeners, state).map(row => ({
-      cells: [String(row.vlan), row.group, row.port, behavior[row.state], String(row.deadline)],
-    }))), el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期'], entries(run.closing.routers, state).map(row => ({
+    table(['VLAN', '目的组', '端口', '状态', '到期刻度', '缩短查询'], entries(run.closing.listeners, state).map(row => ({
+      cells: [String(row.vlan), row.group, row.port, behavior[row.state], String(row.deadline), row.query ?? '—'],
+    })))), el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期'], entries(run.closing.routers, state).map(row => ({
       cells: [String(row.vlan), row.port, row.static ? (row.discovered ? '静态和动态' : '静态') : '动态', String(row.discovered?.deadline ?? '—')],
     }))));
   return result;

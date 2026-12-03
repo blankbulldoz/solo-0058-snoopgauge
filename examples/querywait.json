@@ -1,0 +1,71 @@
+{
+  "recording": {
+    "title": "苔矶楼 · 组特定查询的离开等待",
+    "ticks": 20,
+    "ports": [
+      {"id": "inject", "up": true},
+      {"id": "alpha", "up": true},
+      {"id": "beta", "up": true},
+      {"id": "gamma", "up": true},
+      {"id": "router", "up": true}
+    ],
+    "vlans": [
+      {"id": 110, "ports": ["inject", "alpha", "beta", "router"]},
+      {"id": 220, "ports": ["inject", "gamma", "router"]}
+    ],
+    "events": [
+      {"id": "r-alpha", "tick": 0, "seq": 0, "kind": "report", "port": "alpha", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "r-beta", "tick": 0, "seq": 1, "kind": "report", "port": "beta", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "r-gamma", "tick": 0, "seq": 2, "kind": "report", "port": "gamma", "vlan": 220, "group": "239.8.8.8"},
+      {"id": "w-alpha", "tick": 1, "seq": 0, "kind": "withdraw", "port": "alpha", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "w-beta", "tick": 1, "seq": 1, "kind": "withdraw", "port": "beta", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "w-gamma", "tick": 1, "seq": 2, "kind": "withdraw", "port": "gamma", "vlan": 220, "group": "239.8.8.8"},
+      {"id": "q-g110", "tick": 2, "seq": 0, "kind": "query", "port": "router", "vlan": 110, "group": "239.7.7.7", "response": 2},
+      {"id": "q-g110-alpha", "tick": 2, "seq": 1, "kind": "query", "port": "alpha", "vlan": 110, "group": "239.7.7.7", "relay": "q-g110"},
+      {"id": "f-alpha-window", "tick": 3, "seq": 0, "kind": "frame", "port": "inject", "vlan": 110, "group": "239.7.7.7", "source": "192.0.2.40", "octets": 140},
+      {"id": "f-gamma-before", "tick": 4, "seq": 0, "kind": "frame", "port": "inject", "vlan": 220, "group": "239.8.8.8", "source": "192.0.2.41", "octets": 150},
+      {"id": "f-alpha-gone", "tick": 5, "seq": 0, "kind": "frame", "port": "inject", "vlan": 110, "group": "239.7.7.7", "source": "192.0.2.40", "octets": 140},
+      {"id": "q-g220", "tick": 5, "seq": 1, "kind": "query", "port": "router", "vlan": 220, "group": "239.8.8.8", "response": 2},
+      {"id": "q-g220-gamma", "tick": 5, "seq": 2, "kind": "query", "port": "gamma", "vlan": 220, "group": "239.8.8.8", "relay": "q-g220"},
+      {"id": "f-gamma-window", "tick": 7, "seq": 1, "kind": "frame", "port": "inject", "vlan": 220, "group": "239.8.8.8", "source": "192.0.2.41", "octets": 150},
+      {"id": "q-g110-beta", "tick": 8, "seq": 0, "kind": "query", "port": "beta", "vlan": 110, "group": "239.7.7.7", "relay": "q-g110"},
+      {"id": "q-g110-beta-again", "tick": 8, "seq": 1, "kind": "query", "port": "beta", "vlan": 110, "group": "239.7.7.7", "relay": "q-g110"},
+      {"id": "d-beta", "tick": 9, "seq": 0, "kind": "down", "port": "beta"},
+      {"id": "f-beta-down", "tick": 9, "seq": 1, "kind": "frame", "port": "inject", "vlan": 110, "group": "239.7.7.7", "source": "192.0.2.40", "octets": 140},
+      {"id": "u-beta", "tick": 10, "seq": 0, "kind": "up", "port": "beta"},
+      {"id": "r-beta-rejoin", "tick": 11, "seq": 0, "kind": "report", "port": "beta", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "w-beta-again", "tick": 12, "seq": 0, "kind": "withdraw", "port": "beta", "vlan": 110, "group": "239.7.7.7"},
+      {"id": "f-beta-new-wait", "tick": 13, "seq": 0, "kind": "frame", "port": "inject", "vlan": 110, "group": "239.7.7.7", "source": "192.0.2.40", "octets": 140},
+      {"id": "q-g110-beta-late", "tick": 14, "seq": 0, "kind": "query", "port": "beta", "vlan": 110, "group": "239.7.7.7", "relay": "q-g110"},
+      {"id": "f-tail", "tick": 18, "seq": 0, "kind": "frame", "port": "inject", "vlan": 110, "group": "239.7.7.7", "source": "192.0.2.40", "octets": 140}
+    ]
+  },
+  "left": {
+    "member_ttl": 16,
+    "router_ttl": 2,
+    "withdraw_wait": 12,
+    "unknown": "routers",
+    "pinned": [],
+    "query_leave": "response"
+  },
+  "right": {
+    "member_ttl": 16,
+    "router_ttl": 2,
+    "withdraw_wait": 12,
+    "unknown": "routers",
+    "pinned": [],
+    "query_leave": "timer"
+  },
+  "observation": {
+    "windows": [
+      {"id": "tap-alpha", "vlan": 110, "port": "alpha", "start": 1, "end": 10},
+      {"id": "tap-beta", "vlan": 110, "port": "beta", "start": 1, "end": 16},
+      {"id": "tap-gamma", "vlan": 220, "port": "gamma", "start": 1, "end": 10}
+    ],
+    "seen": [
+      {"frame": "f-gamma-before", "port": "gamma"},
+      {"frame": "f-beta-down", "port": "beta"},
+      {"frame": "f-beta-new-wait", "port": "beta"}
+    ]
+  }
+}

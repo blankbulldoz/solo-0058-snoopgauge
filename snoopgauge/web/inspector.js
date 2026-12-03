@@ -9,6 +9,7 @@ function portCard(port) {
   const facts = [behavior[port.reason]];
   if (port.member) facts.push(`报告 ${port.member.report} · 监听到期 ${port.member.deadline}`);
   if (port.member?.withdrawal) facts.push(`离开 ${port.member.withdrawal}`);
+  if (port.member?.query) facts.push(`查询 ${port.member.query} 提前到期`);
   if (port.router?.discovered) facts.push(`查询 ${port.router.discovered.query} · 路由器到期 ${port.router.discovered.deadline}`);
   if (port.router?.static) facts.push('静态路由器端口');
   if (port.link.event) facts.push(`链路 ${port.link.event} · 代次 ${port.link.generation}`);
@@ -22,7 +23,8 @@ function retiredList(rows) {
   const list = el('ul', undefined, 'note-list');
   for (const row of rows) {
     const why = row.cause === 'timeout' ? `刻度 ${row.deadline} 老化` : `链路事件 ${row.trigger} 清除`;
-    list.append(el('li', `VLAN ${row.vlan} · ${row.port} · ${row.group ?? '路由器端口'} · ${why}`));
+    const query = row.table === 'member' && row.query ? ` · 查询 ${row.query} 提前到期` : '';
+    list.append(el('li', `VLAN ${row.vlan} · ${row.port} · ${row.group ?? '路由器端口'} · ${why}${query}`));
   }
   return list;
 }
