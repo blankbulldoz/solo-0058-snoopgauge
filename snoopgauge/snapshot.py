@@ -5,6 +5,9 @@ def closing_state(replay):
                 links=[dict(port=port, **link.document()) for port, link in sorted(replay.links.items())],
                 listeners=[dict(vlan=vlan, group=group, port=port, **entry.document())
                            for (vlan, group, port), entry in sorted(replay.members.entries.items())],
+                subscriptions=[dict(vlan=vlan, group=group, port=port, **entry.document())
+                               for (vlan, group, port, listener), entry
+                               in sorted(replay.subscriptions.entries.items())],
                 routers=[dict(vlan=vlan, port=port, **entry)
                          for vlan, ports in sorted(replay.recording.topology.lanes.items())
                          for port in sorted(ports)

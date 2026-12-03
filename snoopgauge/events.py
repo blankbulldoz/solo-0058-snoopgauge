@@ -2,12 +2,14 @@ from dataclasses import dataclass
 
 from .addresses import group_address, source_address
 from .fields import InputError, integer, record, token
+from .subscriptions import MODES, parse_source_list
 
 KINDS = {
     'up': ((), ()), 'down': ((), ()),
-    'report': (('vlan', 'group'), ()), 'withdraw': (('vlan', 'group'), ()),
+    'report': (('vlan', 'group'), ()), 'withdraw': (('vlan', 'group'), ('sources', 'listener')),
     'query': (('vlan',), ('group',)),
     'frame': (('vlan', 'group', 'source', 'octets'), ()),
+    'listen': (('vlan', 'group', 'listener', 'mode', 'sources'), ()),
 }
 
 
@@ -44,5 +46,16 @@ def parse_event(row, topology, ticks):
     if kind == 'frame':
         data['source'] = source_address(row['source'])
         data['octets'] = integer(row['octets'], '数据报字节数', 20, 65535)
+    if kind == 'listen':
+        data['listener'] = token(row['listener'], '听众编号')
+        if row['mode'] not in MODES:
+            raise InputError('听众模式必须是 include 或 exclude')
+        data['mode'] = row['mode']
+        data['sources'] = parse_source_list(row['sources'], '听众源清单')
+    if kind == 'withdraw':
+        if 'listener' in row:
+            data['listener'] = token(row['listener'], '听众编号')
+        if 'sources' in row:
+            data['sources'] = parse_source_list(row['sources'], '离开源清单')
     return Event(token(row['id'], '事件编号'), integer(row['tick'], '刻度', 0, ticks - 1),
                  integer(row['seq'], '刻度内顺序', 0, 65535), kind, port, data)

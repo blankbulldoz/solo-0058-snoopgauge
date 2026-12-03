@@ -41,6 +41,8 @@ def exercise(name, call):
     example = 'boundary' if name in ('ordering', 'deadline', 'closing', 'ingress') else 'bench'
     if name == 'incident':
         example = 'incident'
+    if name == 'sources':
+        example = 'sources'
     document = call('/api/sample/' + example)
     if name == 'normalize':
         original = call('/api/normalize', document)
@@ -127,6 +129,43 @@ def exercise(name, call):
         assert port(left, 'i-after', 'leaf')['evidence']['status'] == 'confirmed'
         assert port(right, 'i-after', 'leaf')['evidence']['status'] == 'unexpected'
         assert port(left, 'i-clear', 'desk')['member']['report'] == 'i-rejoin'
+    elif name == 'sources':
+        # include/exclude 同口合并：tick2 三种来源各走各的听众
+        assert left['frames']['f-s1-2']['egress'] == ['leaf1', 'leaf2', 'route']
+        assert left['frames']['f-s2-2']['egress'] == ['leaf2', 'route']
+        assert left['frames']['f-s3-2']['egress'] == ['leaf1', 'leaf2', 'route']
+        assert port(left, 'f-s2-2', 'leaf2')['reason'] == 'source-listener'
+        # 同一口排除与明确订阅共存，端口仍要收一份
+        assert port(left, 'f-s2-3', 'leaf2')['reason'] == 'source-listener'
+        # 部分离开只更新自己的贡献
+        assert port(left, 'f-s2-4', 'leaf2')['forward']
+        assert port(left, 'f-s1-4', 'leaf1')['forward'] and port(left, 'f-s1-4', 'leaf2')['forward']
+        # 最后一个接收 S3 的听众退出，同组仍有监听：未知策略不接管
+        assert left['frames']['f-s3-5']['mode'] == 'registered'
+        assert left['frames']['f-s3-5']['egress'] == ['route']
+        assert port(left, 'f-s3-5', 'leaf1')['reason'] == 'source-pruned'
+        assert left['frames']['f-s1-5']['mode'] == 'registered'
+        # 等待贡献老化后仍按源剪枝，组保持登记
+        assert left['frames']['f-s1-6']['mode'] == 'registered'
+        assert left['frames']['f-s1-6']['egress'] == ['route']
+        # 按源贡献全部消失后未知策略才接管，且两策略产生差异
+        assert left['frames']['f-s1-9']['mode'] == 'unknown-routers'
+        assert left['frames']['f-s1-9']['egress'] == ['route']
+        assert right['frames']['f-s1-9']['egress'] == ['leaf1', 'leaf2', 'route', 'spare']
+        assert {row['frame'] for row in study['changes']} == {'f-s1-9', 'f-s2-9'}
+        # 旧式无源报告与按源记录并存，各自独立贡献
+        assert port(left, 'f-s1-10', 'leaf1')['reason'] == 'listener'
+        assert port(left, 'f-s2-10', 'leaf2')['reason'] == 'source-listener'
+        # 物理口断开重连，旧贡献清除后重新获取
+        rows = {row['id']: row for row in left['journal']}
+        assert any(r['table'] == 'subscription' and r['cause'] == 'link-down'
+                   for r in rows['down-leaf2']['retired'])
+        restored = port(left, 'f-s1-10', 'leaf2')
+        assert restored['link']['generation'] == 2 and restored['reason'] == 'source-pruned'
+        assert [s['listener'] for s in restored['subscriptions']] == ['host-e']
+        # 镜像解释维持原判定
+        assert port(left, 'f-s1-9', 'leaf1')['evidence']['status'] == 'confirmed-absent'
+        assert port(right, 'f-s1-9', 'leaf1')['evidence']['status'] == 'missing'
     elif name == 'web':
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')

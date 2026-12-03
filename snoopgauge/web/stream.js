@@ -28,7 +28,14 @@ export function stream(study, state, choose) {
   result.append(el('h3', `刻度 ${run.closing.tick} · 监听表`, 'subhead'),
     table(['VLAN', '目的组', '端口', '状态', '到期刻度'], entries(run.closing.listeners, state).map(row => ({
       cells: [String(row.vlan), row.group, row.port, behavior[row.state], String(row.deadline)],
-    }))), el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期'], entries(run.closing.routers, state).map(row => ({
+    }))),
+    el('h3', '按听众源选择', 'subhead'), table(
+      ['VLAN', '目的组', '端口', '听众', '方式', '源清单', '状态', '到期刻度'],
+      entries(run.closing.subscriptions, state).map(row => ({
+        cells: [String(row.vlan), row.group, row.port, row.listener, behavior[row.mode],
+          row.sources.join('、'), behavior[row.state], String(row.deadline)],
+      }))),
+    el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期'], entries(run.closing.routers, state).map(row => ({
       cells: [String(row.vlan), row.port, row.static ? (row.discovered ? '静态和动态' : '静态') : '动态', String(row.discovered?.deadline ?? '—')],
     }))));
   return result;

@@ -1,0 +1,510 @@
+{
+  "recording": {
+    "title": "汐塔汇 · 按听众源选择与未知组边界",
+    "ticks": 12,
+    "ports": [
+      {
+        "id": "inject",
+        "up": true
+      },
+      {
+        "id": "leaf1",
+        "up": true
+      },
+      {
+        "id": "leaf2",
+        "up": true
+      },
+      {
+        "id": "route",
+        "up": true
+      },
+      {
+        "id": "spare",
+        "up": true
+      }
+    ],
+    "vlans": [
+      {
+        "id": 110,
+        "ports": [
+          "inject",
+          "leaf1",
+          "leaf2",
+          "route",
+          "spare"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "q-router",
+        "tick": 0,
+        "seq": 0,
+        "kind": "query",
+        "port": "route",
+        "vlan": 110
+      },
+      {
+        "id": "ls-h1-a",
+        "tick": 1,
+        "seq": 0,
+        "kind": "listen",
+        "port": "leaf1",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-a",
+        "mode": "include",
+        "sources": [
+          "192.0.2.10",
+          "192.0.2.30"
+        ]
+      },
+      {
+        "id": "ls-h2-b",
+        "tick": 1,
+        "seq": 1,
+        "kind": "listen",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-b",
+        "mode": "exclude",
+        "sources": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "ls-h2-c",
+        "tick": 1,
+        "seq": 2,
+        "kind": "listen",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-c",
+        "mode": "include",
+        "sources": [
+          "192.0.2.10",
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "f-s1-2",
+        "tick": 2,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "f-s2-2",
+        "tick": 2,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.20",
+        "octets": 140
+      },
+      {
+        "id": "f-s3-2",
+        "tick": 2,
+        "seq": 2,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.30",
+        "octets": 140
+      },
+      {
+        "id": "ls-h2-b2",
+        "tick": 3,
+        "seq": 0,
+        "kind": "listen",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-b",
+        "mode": "include",
+        "sources": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "f-s2-3",
+        "tick": 3,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.20",
+        "octets": 140
+      },
+      {
+        "id": "lw-h1-a3",
+        "tick": 4,
+        "seq": 0,
+        "kind": "withdraw",
+        "port": "leaf1",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-a",
+        "sources": [
+          "192.0.2.30"
+        ]
+      },
+      {
+        "id": "lw-h2-c2",
+        "tick": 4,
+        "seq": 1,
+        "kind": "withdraw",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-c",
+        "sources": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "f-s1-4",
+        "tick": 4,
+        "seq": 2,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "f-s2-4",
+        "tick": 4,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.20",
+        "octets": 140
+      },
+      {
+        "id": "lw-h1-a1",
+        "tick": 5,
+        "seq": 0,
+        "kind": "withdraw",
+        "port": "leaf1",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-a",
+        "sources": [
+          "192.0.2.10"
+        ]
+      },
+      {
+        "id": "f-s3-5",
+        "tick": 5,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.30",
+        "octets": 140
+      },
+      {
+        "id": "f-s1-5",
+        "tick": 5,
+        "seq": 2,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "f-s1-6",
+        "tick": 6,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "lw-h2-b",
+        "tick": 7,
+        "seq": 0,
+        "kind": "withdraw",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-b",
+        "sources": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "f-s1-9",
+        "tick": 9,
+        "seq": 0,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "f-s2-9",
+        "tick": 9,
+        "seq": 1,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.20",
+        "octets": 140
+      },
+      {
+        "id": "r-legacy",
+        "tick": 9,
+        "seq": 2,
+        "kind": "report",
+        "port": "leaf1",
+        "vlan": 110,
+        "group": "239.77.4.4"
+      },
+      {
+        "id": "ls-h2-d",
+        "tick": 9,
+        "seq": 3,
+        "kind": "listen",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-d",
+        "mode": "include",
+        "sources": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "down-leaf2",
+        "tick": 10,
+        "seq": 0,
+        "kind": "down",
+        "port": "leaf2"
+      },
+      {
+        "id": "up-leaf2",
+        "tick": 10,
+        "seq": 1,
+        "kind": "up",
+        "port": "leaf2"
+      },
+      {
+        "id": "ls-h2-e",
+        "tick": 10,
+        "seq": 2,
+        "kind": "listen",
+        "port": "leaf2",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "listener": "host-e",
+        "mode": "exclude",
+        "sources": [
+          "192.0.2.10"
+        ]
+      },
+      {
+        "id": "f-s1-10",
+        "tick": 10,
+        "seq": 3,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.10",
+        "octets": 140
+      },
+      {
+        "id": "f-s2-10",
+        "tick": 10,
+        "seq": 4,
+        "kind": "frame",
+        "port": "inject",
+        "vlan": 110,
+        "group": "239.77.4.4",
+        "source": "192.0.2.20",
+        "octets": 140
+      }
+    ]
+  },
+  "left": {
+    "member_ttl": 6,
+    "router_ttl": 12,
+    "withdraw_wait": 2,
+    "unknown": "routers",
+    "pinned": []
+  },
+  "right": {
+    "member_ttl": 6,
+    "router_ttl": 12,
+    "withdraw_wait": 2,
+    "unknown": "flood",
+    "pinned": []
+  },
+  "observation": {
+    "windows": [
+      {
+        "id": "tap-leaf1",
+        "vlan": 110,
+        "port": "leaf1",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "id": "tap-leaf2",
+        "vlan": 110,
+        "port": "leaf2",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "id": "tap-route",
+        "vlan": 110,
+        "port": "route",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "id": "tap-spare",
+        "vlan": 110,
+        "port": "spare",
+        "start": 0,
+        "end": 12
+      }
+    ],
+    "seen": [
+      {
+        "frame": "f-s1-2",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s1-2",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s1-2",
+        "port": "route"
+      },
+      {
+        "frame": "f-s2-2",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s2-2",
+        "port": "route"
+      },
+      {
+        "frame": "f-s3-2",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s3-2",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s3-2",
+        "port": "route"
+      },
+      {
+        "frame": "f-s2-3",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s2-3",
+        "port": "route"
+      },
+      {
+        "frame": "f-s1-4",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s1-4",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s1-4",
+        "port": "route"
+      },
+      {
+        "frame": "f-s2-4",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s2-4",
+        "port": "route"
+      },
+      {
+        "frame": "f-s3-5",
+        "port": "route"
+      },
+      {
+        "frame": "f-s1-5",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s1-5",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s1-5",
+        "port": "route"
+      },
+      {
+        "frame": "f-s1-6",
+        "port": "route"
+      },
+      {
+        "frame": "f-s1-9",
+        "port": "route"
+      },
+      {
+        "frame": "f-s2-9",
+        "port": "route"
+      },
+      {
+        "frame": "f-s1-10",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s1-10",
+        "port": "route"
+      },
+      {
+        "frame": "f-s2-10",
+        "port": "leaf1"
+      },
+      {
+        "frame": "f-s2-10",
+        "port": "leaf2"
+      },
+      {
+        "frame": "f-s2-10",
+        "port": "route"
+      }
+    ]
+  }
+}

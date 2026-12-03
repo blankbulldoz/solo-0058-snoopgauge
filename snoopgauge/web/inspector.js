@@ -1,6 +1,15 @@
 import {el} from './dom.js';
 import {behavior, events, evidence, position} from './labels.js';
 
+function subscriptionLines(rows) {
+  return rows.map(row => {
+    const mode = behavior[row.mode] ?? row.mode;
+    const sources = row.sources.join('、');
+    const tail = row.withdrawal ? `，离开 ${row.withdrawal}` : '';
+    return `听众 ${row.listener} · ${mode}：${sources} · 到期 ${row.deadline}${tail}`;
+  });
+}
+
 function portCard(port) {
   const card = el('section', undefined, 'port');
   const name = el('div');
@@ -9,6 +18,7 @@ function portCard(port) {
   const facts = [behavior[port.reason]];
   if (port.member) facts.push(`报告 ${port.member.report} · 监听到期 ${port.member.deadline}`);
   if (port.member?.withdrawal) facts.push(`离开 ${port.member.withdrawal}`);
+  for (const line of subscriptionLines(port.subscriptions ?? [])) facts.push(line);
   if (port.router?.discovered) facts.push(`查询 ${port.router.discovered.query} · 路由器到期 ${port.router.discovered.deadline}`);
   if (port.router?.static) facts.push('静态路由器端口');
   if (port.link.event) facts.push(`链路 ${port.link.event} · 代次 ${port.link.generation}`);
@@ -22,7 +32,10 @@ function retiredList(rows) {
   const list = el('ul', undefined, 'note-list');
   for (const row of rows) {
     const why = row.cause === 'timeout' ? `刻度 ${row.deadline} 老化` : `链路事件 ${row.trigger} 清除`;
-    list.append(el('li', `VLAN ${row.vlan} · ${row.port} · ${row.group ?? '路由器端口'} · ${why}`));
+    const target = row.table === 'subscription'
+      ? `${row.group} · 听众 ${row.listener}`
+      : `${row.group ?? '路由器端口'}`;
+    list.append(el('li', `VLAN ${row.vlan} · ${row.port} · ${target} · ${why}`));
   }
   return list;
 }

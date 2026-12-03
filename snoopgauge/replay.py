@@ -3,6 +3,7 @@ from .journal import make_step, retirement
 from .links import Link
 from .members import MemberTable
 from .routers import RouterTable
+from .subscriptions import SubscriptionTable
 
 
 class Replay:
@@ -11,6 +12,7 @@ class Replay:
         self.policy = policy
         self.links = {port: Link(up) for port, up in recording.topology.initial_links.items()}
         self.members = MemberTable()
+        self.subscriptions = SubscriptionTable()
         self.routers = RouterTable()
         self.frames = {}
         self.journal = []
@@ -27,8 +29,10 @@ class Replay:
         return self
 
     def expire(self, tick):
-        return sorted(retirement(self.members.expire(tick), self.routers.expire(tick), 'timeout'),
-                      key=lambda row: (row['deadline'], row['table'], row['vlan'], row['port'], row.get('group', '')))
+        return sorted(retirement(self.members.expire(tick), self.subscriptions.expire(tick),
+                                 self.routers.expire(tick), 'timeout'),
+                      key=lambda row: (row['deadline'], row['table'], row['vlan'], row['port'],
+                                       row.get('group', ''), row.get('listener', '')))
 
     def apply(self, event, retired):
         link = self.links[event.port]
@@ -36,11 +40,14 @@ class Replay:
             if not link.apply(event):
                 return 'unchanged'
             if event.kind == 'down':
-                retired.extend(retirement(self.members.flush(event.port), self.routers.flush(event.port),
+                retired.extend(retirement(self.members.flush(event.port),
+                                          self.subscriptions.flush(event.port),
+                                          self.routers.flush(event.port),
                                           'link-down', at=event.tick, trigger=event.id))
             return event.kind
         if event.kind == 'frame':
-            result = decide(event, self.recording.topology, self.links, self.members, self.routers, self.policy)
+            result = decide(event, self.recording.topology, self.links, self.members,
+                            self.subscriptions, self.routers, self.policy)
             self.frames[event.id] = result
             return result['mode']
         if not link.up:
@@ -48,4 +55,8 @@ class Replay:
         if event.kind == 'query':
             self.routers.learn(event, self.policy)
             return 'router-learned'
+        if event.kind == 'listen':
+            return self.subscriptions.apply(event, self.policy)
+        if event.kind == 'withdraw' and 'listener' in event.data:
+            return self.subscriptions.apply(event, self.policy)
         return self.members.apply(event, self.policy)
