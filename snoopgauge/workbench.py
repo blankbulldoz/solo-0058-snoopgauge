@@ -26,7 +26,9 @@ class Workbench:
         left = self.run(self.left)
         right = self.run(self.right)
         changes = policy_delta(left['frames'], right['frames'])
-        return dict(title=self.recording.title, left=left, right=right, changes=changes)
+        return dict(title=self.recording.title, left=left, right=right, changes=changes,
+                    policy_windows=dict(left=[item.document() for item in self.left.amendments],
+                                        right=[item.document() for item in self.right.amendments]))
 
     def run(self, policy):
         replay = Replay(self.recording, policy).run()
@@ -38,5 +40,6 @@ class Workbench:
 def load_workbench(value):
     row = record(value, '工作记录', ('recording', 'left', 'right', 'observation'))
     recording = parse_recording(row['recording'])
-    return Workbench(recording, parse_policy(row['left'], recording.topology),
-                     parse_policy(row['right'], recording.topology), parse_observation(row['observation'], recording))
+    return Workbench(recording, parse_policy(row['left'], recording.topology, recording.ticks),
+                     parse_policy(row['right'], recording.topology, recording.ticks),
+                     parse_observation(row['observation'], recording))

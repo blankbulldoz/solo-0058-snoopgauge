@@ -14,3 +14,9 @@ export const evidence = {
   missing: '预计出口未见', unexpected: '观察到额外副本',
 };
 export const position = row => `${row.tick}.${row.seq}`;
+export const sourceName = source => source === 'base' ? '基线' : `窗口 ${source}`;
+export const ruleFields = {
+  member_ttl: '成员老化', router_ttl: '路由老化', withdraw_wait: '离开等待',
+  unknown: '未知组规则', pinned: '静态路由器端口',
+};
+export const unknownName = value => value === 'flood' ? 'VLAN 泛洪' : '仅路由器端口';

@@ -41,6 +41,8 @@ def exercise(name, call):
     example = 'boundary' if name in ('ordering', 'deadline', 'closing', 'ingress') else 'bench'
     if name == 'incident':
         example = 'incident'
+    if name == 'windows':
+        example = 'windows'
     document = call('/api/sample/' + example)
     if name == 'normalize':
         original = call('/api/normalize', document)
@@ -67,7 +69,7 @@ def exercise(name, call):
         assert left['frames']['b-after']['egress'] == ['desk', 'route']
         assert [row['seq'] for row in left['journal'] if row['tick'] == 4] == list(range(7))
     elif name == 'withdraw':
-        assert port(left, 'p-wait', 'desk')['member'] == dict(report='r-desk', withdrawal='l-desk', deadline=5, state='waiting')
+        assert port(left, 'p-wait', 'desk')['member'] == dict(report='r-desk', withdrawal='l-desk', deadline=5, ttl_source='base', state='waiting')
         assert port(right, 'p-wait', 'desk')['member'] is None
         assert port(left, 'p-rejoin', 'desk')['member']['withdrawal'] is None
     elif name == 'deadline':
@@ -131,5 +133,39 @@ def exercise(name, call):
         assert '二层组播回放台'.encode() in call('/')
         assert b'configureEditor' in call('/assets/main.js')
         assert len(study['left']['frames']) == 10
+    elif name == 'windows':
+        assert [row['id'] for row in study['policy_windows']['right']] == [
+            'win-tight-100', 'win-short-100', 'win-other-lane-200']
+        assert study['policy_windows']['left'] == []
+        before_r = port(right, 'p-unknown-before', 'desk')
+        assert before_r['forward'] and study['right']['frames']['p-unknown-before']['effective']['sources']['unknown'] == 'base'
+        tight = study['right']['frames']['p-unknown-tight']
+        assert tight['egress'] == ['route'] and tight['mode'] == 'unknown-routers'
+        sources = tight['effective']['sources']
+        assert sources['unknown'] == 'win-tight-100' and sources['pinned'] == 'win-tight-100'
+        assert sources['member_ttl'] == 'win-short-100'
+        assert sources['windows'] == ['win-short-100', 'win-tight-100']
+        assert study['left']['frames']['p-unknown-tight']['egress'] == ['aux', 'desk', 'leaf', 'route']
+        other = study['right']['frames']['p-other-vlan-tight']
+        assert other['egress'] == ['route']
+        assert other['effective']['sources']['unknown'] == 'win-other-lane-200'
+        held = port(right, 'p-group-held', 'desk')
+        assert held['member']['ttl_source'] == 'win-short-100' and held['member']['deadline'] == 10
+        assert port(left, 'p-group-held', 'desk')['member']['ttl_source'] == 'base'
+        assert port(right, 'p-group-late', 'desk')['member'] is None
+        after = study['right']['frames']['p-unknown-after']
+        assert after['egress'] == study['left']['frames']['p-unknown-after']['egress']
+        assert after['effective']['sources']['unknown'] == 'base'
+        renew = next(row for row in right['journal'] if row['id'] == 'r-desk-renew')
+        assert renew['basis']['member_ttl'] == 'win-short-100'
+        query = next(row for row in right['journal'] if row['id'] == 'q-a-in')
+        assert query['basis']['router_ttl'] == 'win-short-100'
+        assert {row['frame'] for row in study['changes']} == {'p-unknown-tight', 'p-other-vlan-tight'}
+        conflict = deepcopy(document)
+        conflict['right']['amendments'][0]['member_ttl'] = 5
+        conflict['right']['amendments'][0]['priority'] = 20
+        assert '无法判定' in call('/api/study', conflict, 422)['error']
+        receipt = call('/api/receipt', document)
+        assert call('/api/verify', receipt)['input']['right']['amendments'][1]['member_ttl'] == 4
     else:
         raise SystemExit(f'未知检查 {name}')

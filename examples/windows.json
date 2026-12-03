@@ -1,0 +1,93 @@
+{
+  "recording": {
+    "title": "澄滩楼 · 双 VLAN 策略窗口录制",
+    "ticks": 14,
+    "ports": [
+      {"id": "inject", "up": true},
+      {"id": "desk", "up": true},
+      {"id": "leaf", "up": true},
+      {"id": "route", "up": true},
+      {"id": "aux", "up": true},
+      {"id": "lab", "up": true}
+    ],
+    "vlans": [
+      {"id": 100, "ports": ["inject", "desk", "leaf", "route", "aux"]},
+      {"id": 200, "ports": ["inject", "route", "lab"]}
+    ],
+    "events": [
+      {"id": "q-a", "tick": 0, "seq": 0, "kind": "query", "port": "route", "vlan": 100},
+      {"id": "q-b", "tick": 0, "seq": 1, "kind": "query", "port": "route", "vlan": 200},
+      {"id": "r-desk-early", "tick": 1, "seq": 0, "kind": "report", "port": "desk", "vlan": 100, "group": "239.10.20.30"},
+      {"id": "p-unknown-before", "tick": 1, "seq": 1, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.30.40.50", "source": "198.51.100.7", "octets": 128},
+      {"id": "r-lab", "tick": 2, "seq": 0, "kind": "report", "port": "lab", "vlan": 200, "group": "239.10.20.30"},
+      {"id": "p-other-vlan-before", "tick": 2, "seq": 1, "kind": "frame", "port": "inject", "vlan": 200, "group": "239.30.40.50", "source": "198.51.100.7", "octets": 128},
+      {"id": "r-desk-in", "tick": 3, "seq": 0, "kind": "report", "port": "desk", "vlan": 100, "group": "239.10.20.30"},
+      {"id": "p-unknown-tight", "tick": 3, "seq": 1, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.30.40.50", "source": "198.51.100.7", "octets": 128},
+      {"id": "p-other-vlan-tight", "tick": 3, "seq": 2, "kind": "frame", "port": "inject", "vlan": 200, "group": "239.30.40.50", "source": "198.51.100.7", "octets": 128},
+      {"id": "q-a-in", "tick": 4, "seq": 0, "kind": "query", "port": "aux", "vlan": 100},
+      {"id": "p-group-in", "tick": 4, "seq": 1, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.10.20.30", "source": "198.51.100.7", "octets": 140},
+      {"id": "r-desk-renew", "tick": 6, "seq": 0, "kind": "report", "port": "desk", "vlan": 100, "group": "239.10.20.30"},
+      {"id": "p-group-renew", "tick": 6, "seq": 1, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.10.20.30", "source": "198.51.100.7", "octets": 140},
+      {"id": "p-group-held", "tick": 9, "seq": 0, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.10.20.30", "source": "198.51.100.7", "octets": 140},
+      {"id": "p-unknown-after", "tick": 10, "seq": 0, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.30.40.50", "source": "198.51.100.7", "octets": 128},
+      {"id": "p-group-late", "tick": 13, "seq": 0, "kind": "frame", "port": "inject", "vlan": 100, "group": "239.10.20.30", "source": "198.51.100.7", "octets": 140}
+    ]
+  },
+  "left": {
+    "member_ttl": 6,
+    "router_ttl": 8,
+    "withdraw_wait": 2,
+    "unknown": "flood",
+    "pinned": [{"vlan": 100, "port": "aux"}]
+  },
+  "right": {
+    "base": {
+      "member_ttl": 6,
+      "router_ttl": 8,
+      "withdraw_wait": 2,
+      "unknown": "flood",
+      "pinned": [{"vlan": 100, "port": "aux"}]
+    },
+    "amendments": [
+      {
+        "id": "win-tight-100",
+        "vlan": 100,
+        "start": 3,
+        "end": 7,
+        "priority": 10,
+        "unknown": "routers",
+        "pinned": [{"vlan": 100, "port": "route"}]
+      },
+      {
+        "id": "win-short-100",
+        "vlan": 100,
+        "start": 3,
+        "end": 8,
+        "priority": 20,
+        "member_ttl": 4,
+        "router_ttl": 4,
+        "withdraw_wait": 1
+      },
+      {
+        "id": "win-other-lane-200",
+        "vlan": 200,
+        "start": 3,
+        "end": 7,
+        "priority": 10,
+        "unknown": "routers",
+        "pinned": [{"vlan": 200, "port": "route"}]
+      }
+    ]
+  },
+  "observation": {
+    "windows": [
+      {"id": "tap-desk", "vlan": 100, "port": "desk", "start": 0, "end": 11},
+      {"id": "tap-route", "vlan": 200, "port": "route", "start": 0, "end": 8}
+    ],
+    "seen": [
+      {"frame": "p-group-in", "port": "desk"},
+      {"frame": "p-group-renew", "port": "desk"},
+      {"frame": "p-other-vlan-tight", "port": "route"}
+    ]
+  }
+}

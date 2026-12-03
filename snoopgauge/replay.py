@@ -22,8 +22,8 @@ class Replay:
             if event.tick != previous_tick:
                 retired.extend(self.expire(event.tick))
                 previous_tick = event.tick
-            effect = self.apply(event, retired)
-            self.journal.append(make_step(event, effect, retired))
+            effect, basis = self.apply(event, retired)
+            self.journal.append(make_step(event, effect, retired, basis))
         return self
 
     def expire(self, tick):
@@ -34,18 +34,19 @@ class Replay:
         link = self.links[event.port]
         if event.kind in ('up', 'down'):
             if not link.apply(event):
-                return 'unchanged'
+                return 'unchanged', None
             if event.kind == 'down':
                 retired.extend(retirement(self.members.flush(event.port), self.routers.flush(event.port),
                                           'link-down', at=event.tick, trigger=event.id))
-            return event.kind
+            return event.kind, None
         if event.kind == 'frame':
             result = decide(event, self.recording.topology, self.links, self.members, self.routers, self.policy)
             self.frames[event.id] = result
-            return result['mode']
+            return result['mode'], result['effective']['sources']
         if not link.up:
-            return 'ignored-down'
+            return 'ignored-down', None
+        effective = self.policy.effective(event.data['vlan'], event.tick)
         if event.kind == 'query':
-            self.routers.learn(event, self.policy)
-            return 'router-learned'
-        return self.members.apply(event, self.policy)
+            self.routers.learn(event, effective)
+            return 'router-learned', effective.sources()
+        return self.members.apply(event, effective), effective.sources()

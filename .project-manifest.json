@@ -490,6 +490,29 @@
         "浏览器查看数据报、控制、策略差异和末态"
       ],
       "verification": "python3 -m snoopgauge --check=web"
+    },
+    {
+      "id": "windows",
+      "name": "叠加策略窗口",
+      "entry": "/api/study",
+      "success": "窗口前用基线、窗口内续期带窗口来源、窗口外差异回退基线",
+      "failure": "同属性同优先级重叠被回放或窗口泄漏到其他 VLAN",
+      "module_ids": [
+        "gateway",
+        "strategy",
+        "clock",
+        "listeners",
+        "routers",
+        "forward",
+        "readouts",
+        "application",
+        "receipt"
+      ],
+      "steps": [
+        "按 VLAN 与刻度解析有效策略并标注生效来源",
+        "已建期限沿用原参数，创建续期才取当刻参数"
+      ],
+      "verification": "python3 -m snoopgauge --check=windows"
     }
   ],
   "complexity": {

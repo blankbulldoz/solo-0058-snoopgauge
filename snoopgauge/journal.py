@@ -1,5 +1,5 @@
-def make_step(event, effect, retired):
-    return dict(**event.document(), effect=effect, retired=retired)
+def make_step(event, effect, retired, basis=None):
+    return dict(**event.document(), effect=effect, retired=retired, basis=basis)
 
 
 def retirement(members, routers, cause, **position):

@@ -6,9 +6,11 @@ class Discovery:
     deadline: int
     query: str
     group: str | None
+    ttl_source: str = 'base'
 
     def document(self):
-        return dict(deadline=self.deadline, query=self.query, group=self.group)
+        return dict(deadline=self.deadline, query=self.query, group=self.group,
+                    ttl_source=self.ttl_source)
 
 
 class RouterTable:
@@ -16,7 +18,9 @@ class RouterTable:
         self.entries = {}
 
     def learn(self, event, policy):
-        self.entries[event.data['vlan'], event.port] = Discovery(event.tick + policy.router_ttl, event.id, event.data.get('group'))
+        self.entries[event.data['vlan'], event.port] = Discovery(
+            event.tick + policy.router_ttl, event.id, event.data.get('group'),
+            policy.sources()['router_ttl'])
 
     def expire(self, tick):
         return self._remove(lambda key, entry: entry.deadline <= tick)
@@ -36,4 +40,5 @@ class RouterTable:
         static = (vlan, port) in policy.pinned
         if not static and detected is None:
             return None
-        return dict(static=static, discovered=detected.document() if detected else None)
+        return dict(static=static, static_source=policy.sources()['pinned'] if static else None,
+                    discovered=detected.document() if detected else None)

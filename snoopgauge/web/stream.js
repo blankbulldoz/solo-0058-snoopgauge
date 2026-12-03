@@ -1,7 +1,7 @@
 import {el, rowButton, table} from './dom.js';
-import {behavior, events, position} from './labels.js';
+import {behavior, events, position, sourceName} from './labels.js';
 
-const entries = (rows, state) => rows.filter(row => !state.lane || row.vlan === Number(state.lane) || row.vlan === undefined);
+const entries = (rows, state) => rows.filter(row => !state.lane || Number(row.vlan) === Number(state.lane) || row.vlan === undefined);
 const ordered = frames => Object.values(frames).sort((a, b) => a.tick - b.tick || a.seq - b.seq);
 
 export function stream(study, state, choose) {
@@ -24,12 +24,21 @@ export function stream(study, state, choose) {
       return {selected: active(row), cells: [position(change), button(row), String(change.vlan), change.left.join('、') || '∅', change.right.join('、') || '∅']};
     }));
   }
+  if (state.tab === 'windows') {
+    const windows = entries(study.policy_windows[state.policy], state);
+    if (!windows.length) return el('p', '该侧没有叠加窗口，使用整套策略', 'empty');
+    return table(['窗口', 'VLAN', '刻度区间', '优先级', '调整属性'], windows.map(win => ({
+      cells: [win.id, String(win.vlan), `[${win.start}, ${win.end})`, String(win.priority),
+        ['member_ttl', 'router_ttl', 'withdraw_wait', 'unknown', 'pinned'].filter(field => field in win).join('、')],
+    })));
+  }
   const result = document.createDocumentFragment();
   result.append(el('h3', `刻度 ${run.closing.tick} · 监听表`, 'subhead'),
-    table(['VLAN', '目的组', '端口', '状态', '到期刻度'], entries(run.closing.listeners, state).map(row => ({
-      cells: [String(row.vlan), row.group, row.port, behavior[row.state], String(row.deadline)],
-    }))), el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期'], entries(run.closing.routers, state).map(row => ({
-      cells: [String(row.vlan), row.port, row.static ? (row.discovered ? '静态和动态' : '静态') : '动态', String(row.discovered?.deadline ?? '—')],
+    table(['VLAN', '目的组', '端口', '状态', '到期刻度', '期限来源'], entries(run.closing.listeners, state).map(row => ({
+      cells: [String(row.vlan), row.group, row.port, behavior[row.state], String(row.deadline), sourceName(row.ttl_source)],
+    }))), el('h3', '路由器端口', 'subhead'), table(['VLAN', '端口', '来源', '动态到期', '资格来源'], entries(run.closing.routers, state).map(row => ({
+      cells: [String(row.vlan), row.port, row.static ? (row.discovered ? '静态和动态' : '静态') : '动态',
+        String(row.discovered?.deadline ?? '—'), sourceName(row.static ? row.static_source : (row.discovered?.ttl_source ?? 'base'))],
     }))));
   return result;
 }

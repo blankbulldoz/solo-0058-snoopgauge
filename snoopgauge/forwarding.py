@@ -3,6 +3,7 @@ from .addresses import is_link_local
 
 def decide(frame, topology, links, members, routers, policy):
     vlan, group = frame.data['vlan'], frame.data['group']
+    effective = policy.effective(vlan, frame.tick)
     eligible = topology.lanes[vlan]
     listeners = members.for_group(vlan, group)
     ingress_up = links[frame.port].up
@@ -13,11 +14,11 @@ def decide(frame, topology, links, members, routers, policy):
     elif listeners:
         mode = 'registered'
     else:
-        mode = 'unknown-flood' if policy.unknown == 'flood' else 'unknown-routers'
+        mode = 'unknown-flood' if effective.unknown == 'flood' else 'unknown-routers'
     rows = []
     for port, link in sorted(links.items()):
         listener = listeners.get(port)
-        router = routers.for_port(vlan, port, policy, link.up) if port in eligible else None
+        router = routers.for_port(vlan, port, effective, link.up) if port in eligible else None
         if port == frame.port:
             reason, forward = 'ingress', False
         elif port not in eligible:
@@ -36,5 +37,5 @@ def decide(frame, topology, links, members, routers, policy):
             reason, forward = 'pruned', False
         rows.append(dict(port=port, forward=forward, reason=reason, link=link.document(),
                          member=listener.document() if listener else None, router=router))
-    return dict(**frame.document(), mode=mode, ports=rows,
+    return dict(**frame.document(), mode=mode, effective=effective.document(), ports=rows,
                 egress=[row['port'] for row in rows if row['forward']])

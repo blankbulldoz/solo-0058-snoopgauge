@@ -6,9 +6,11 @@ class Membership:
     deadline: int
     report: str
     withdrawal: str | None = None
+    ttl_source: str = 'base'
 
     def document(self):
         return dict(deadline=self.deadline, report=self.report, withdrawal=self.withdrawal,
+                    ttl_source=self.ttl_source,
                     state='waiting' if self.withdrawal is not None else 'listening')
 
 
@@ -32,14 +34,15 @@ class MemberTable:
         key = event.data['vlan'], event.data['group'], event.port
         previous = self.entries.get(key)
         if event.kind == 'report':
-            self.entries[key] = Membership(event.tick + policy.member_ttl, event.id)
+            self.entries[key] = Membership(event.tick + policy.member_ttl, event.id,
+                                           ttl_source=policy.sources()['member_ttl'])
             return 'renewed' if previous else 'learned'
         if previous is None:
             return 'absent'
         deadline = min(previous.deadline, event.tick + policy.withdraw_wait)
         if previous.withdrawal is not None and deadline == previous.deadline:
             return 'already-waiting'
-        self.entries[key] = Membership(deadline, previous.report, event.id)
+        self.entries[key] = Membership(deadline, previous.report, event.id, previous.ttl_source)
         return 'waiting'
 
     def for_group(self, vlan, group):
